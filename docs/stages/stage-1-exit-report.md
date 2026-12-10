@@ -7,7 +7,7 @@
 
 - Stage：Stage 1 "OntoAxis Core 一次性构建"
 - Change 数：12（Wave 0 基座、Wave 1 七个模块、Wave 2 对象/查询/动作、Wave 3 集成）
-- 依据：`docs/stages/stage-1-ontoaxis-core-brief.md`、`docs/stages/stage-1-change-map.md`
+- 依据：`docs/stages/stage-1-ontoaxis-core-brief.md`
 
 ## 2. AC 证据
 

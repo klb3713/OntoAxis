@@ -142,7 +142,7 @@ Stage 2 不再扩展业务模块或页面数量，而是把以下三类仍为占
 ## 10. 关联文档
 
 - [`ARCHITECTURE.md`](../../ARCHITECTURE.md)
-- [`docs/stages/stage-2-change-map.md`](stage-2-change-map.md)
+- [`docs/stages/stage-2-exit-report.md`](stage-2-exit-report.md)
 - [`docs/stages/stage-1-exit-report.md`](stage-1-exit-report.md)
 - [`docs/workflow/RUNBOOK.md`](../workflow/RUNBOOK.md)
 - [`openspec/config.yaml`](../../openspec/config.yaml)

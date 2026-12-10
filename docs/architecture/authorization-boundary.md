@@ -2,7 +2,7 @@
 
 > 状态：定稿（负责人已确认、安全评审通过，2026-11-22）。本文是 `authorization-openfga-cedar` change 的实施前置契约。<br>
 > 适用范围：Stage 2 的 `ontoaxis-core` 业务 API、`oa-edge` 的认证/租户边界、PostgreSQL 关系事实与授权审计事件。<br>
-> 关联：[`ARCHITECTURE.md`](../../ARCHITECTURE.md) §6.2、§6.3、§15.3；[`stage-2-ontoaxis-runtime-brief.md`](../stages/stage-2-ontoaxis-runtime-brief.md) S2-AC-03；[`stage-2-change-map.md`](../stages/stage-2-change-map.md)；[`observability-baseline.md`](observability-baseline.md)。
+> 关联：[`ARCHITECTURE.md`](../../ARCHITECTURE.md) §6.2、§6.3、§15.3；[`stage-2-ontoaxis-runtime-brief.md`](../stages/stage-2-ontoaxis-runtime-brief.md) S2-AC-03；[`stage-2-exit-report.md`](../stages/stage-2-exit-report.md) §2 AC 证据；[`observability-baseline.md`](observability-baseline.md)。
 
 ## 1. 目的与范围
 

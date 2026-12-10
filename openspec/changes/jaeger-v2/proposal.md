@@ -2,7 +2,7 @@
 
 ## 范围归属
 
-**本 change 不属于 Stage 2。** Stage 2 brief 的 change 清单未列入它，S2-AC-09 与 Stage 2 退出条件也不要求 Jaeger v2；该 change 登记在 `docs/stages/stage-2-change-map.md` §12「Stage 外/后续候选」，待 Stage 3 立项或独立授权后实施。其存在意义是：在 Stage 2 的依赖台账 6.1 回填 jaeger 行之前，先把 v2 的目标版本与迁移路径定清楚。
+**本 change 不属于 Stage 2。** Stage 2 brief 的 change 清单未列入它，S2-AC-09 与 Stage 2 退出条件也不要求 Jaeger v2；该 change 登记在 `docs/stages/stage-2-exit-report.md` §2「范围外 change」中，待 Stage 3 立项或独立授权后实施。其存在意义是：在 Stage 2 的依赖台账 6.1 回填 jaeger 行之前，先把 v2 的目标版本与迁移路径定清楚。
 
 ## Why
 

@@ -140,5 +140,5 @@
 
 - [`ARCHITECTURE.md`](../../ARCHITECTURE.md)
 - [`docs/workflow/RUNBOOK.md`](../workflow/RUNBOOK.md)
-- [`stage-1-change-map.md`](stage-1-change-map.md)
+- [`stage-1-exit-report.md`](stage-1-exit-report.md)
 - [`openspec/config.yaml`](../../openspec/config.yaml)

@@ -4,16 +4,20 @@ context: |
   Project: OntoAxis（元轴）——企业级 Ontology 数据平台。
   Language: 简体中文（zh）；All artifacts must be written in 简体中文.
   Keep OpenSpec structural headings and SHALL/MUST keywords in English.
-  Current stage: Stage 1 已退出（exited，2026-11-22；见 docs/stages/stage-1-ontoaxis-core-brief.md 与 docs/stages/stage-1-exit-report.md）。Stage 2 已退出（exited，2026-11-28；docs/stages/stage-2-ontoaxis-runtime-brief.md 与 docs/stages/stage-2-exit-report.md），`runtime-observability` 等 Stage 2 change 均已归档；Stage 2 采用 Compose-only 直到正式发布（2026-11-28 负责人决策）；交付运行态验收（S2-AC-08、原 6.1–6.5/7.7）由独立 change `delivery-runtime-acceptance` 在发布前承接。
-  Target design: ARCHITECTURE.md（仓库根目录）。Stage scope/AC: docs/stages/stage-2-ontoaxis-runtime-brief.md（Stage 2 已退出，2026-11-28；下一阶段待规划）。Workflow: docs/workflow/RUNBOOK.md。
+  History: Stage 1 已退出（2026-11-22）；Stage 2 已退出（2026-11-28，Compose-only 直到正式发布，2026-11-28 本人决策），原 S2-AC-08 交付运行态验收（6.1–6.5/7.7）由独立 change `delivery-runtime-acceptance` 在发布前承接；Stage 3（工作台设计系统）有一页 brief，见 docs/stages/stage-3-workbench-design-system-brief.md。
+  Target design: ARCHITECTURE.md（仓库根目录）。Workflow: docs/workflow/RUNBOOK.md。Stage brief 仅在交付需要两个及以上 change / 跨边界 / 跨会话时存在：docs/stages/。
   Behavior contracts belong in openspec/specs; changes belong in openspec/changes.
   Do not treat scaffold code, synthetic fixtures or local tests as production evidence.
+  Solo profile (default): no owner, reviewer, signer, deadline, SLA, WIP limit, CI run id or authorization envelope is required.
+  The repository keeps no stage status file, no generated status block, no traceability matrix and no gate runner: change progress is OpenSpec task state, and delivery acceptance evidence lives in the Stage brief's AC table.
+  Red lines always require explicit confirmation: production or pre-production, real data or real credentials, public exposure, disabled authentication, GRANT/REVOKE, new infrastructure, irreversible operations.
+  Never auto-approve a design, auto-commit, or declare a delivery exited; never delete assertions or widen skips to pass a check.
 
 rules:
   proposal:
-    - State why now, what changes, what is explicitly out of scope, and impact.
-    - Do not copy Stage AC IDs into capability names or requirement headings; reference the Stage brief instead.
-    - Keep the proposal concise; behavior detail belongs in delta specs.
+    - State what changes, what is explicitly out of scope, key constraints, and one verifiable acceptance sentence; add why-now and impact only when they are not obvious.
+    - Keep the proposal to one page; behavior detail belongs in delta specs.
+    - When a Stage brief exists, reference it for scope; do not copy Stage AC IDs into capability names or requirement headings.
   specs:
     - Write one observable behavior per requirement; use SHALL/MUST and at least one WHEN/THEN scenario.
     - Do not include implementation details, file paths, class names or internal algorithms in requirements.
@@ -25,21 +29,25 @@ rules:
     - Only include design when the change has cross-cutting, data, interface or dependency decisions.
     - Do not restate the full specs; link to the behavior contract.
   tasks:
-    - Group tasks by deliverable and make each task independently verifiable.
+    - Group tasks by deliverable and make each task independently verifiable; five or fewer tasks go under a single `##` group.
     - Every task must state how it is verified; do not mark a task complete without evidence.
     - Separate planning/documentation tasks from implementation and real-data acceptance.
     - Do not hide unresolved decisions in tasks; record them in design or the Stage brief.
+    - Do not assign an owner, reviewer, deadline or SLA to a task; a task names its change, its verification and its evidence.
+    - Keep a deletion-only change separate from a creation change (`*-cleanup`).
 
 operations:
   apply:
     guidance:
-      - Read the change's proposal, specs, design, tasks and traceability before coding.
+      - Read the change's proposal, specs, design (when present) and tasks before coding.
       - Implement in dependency order; update task checkboxes only after verification.
-      - Keep tests for success, invalid input and key rejection paths; never delete assertions to pass a gate.
-      - Do not archive, approve a Stage exit, or claim production readiness during apply.
+      - Keep tests for success, invalid input and key rejection paths; never delete assertions to pass a check.
+      - After changing any image tag or digest, run `make deps-lock` and commit `deploy/deps/lock.yaml`, then `make deps-check`; see docs/workflow/DEPENDENCIES.md.
+      - Do not archive, declare a delivery exited, or claim production readiness during apply.
   archive:
     guidance:
-      - Run `openspec validate --all --strict` and confirm every task has evidence.
-      - Check traceability from Stage AC to requirement/scenario/evidence; mark unverified real-data ACs as not passed.
-      - Summarize changed capabilities, evidence, deviations and remaining risks before archiving.
-      - Archiving a change is not Stage exit; Stage exit still requires the Stage report, document sync and user confirmation.
+      - Run `openspec validate <change-name> --strict` and confirm every task is complete or explicitly deferred with a reason; reserve `openspec validate --all --strict` for Stage-lite exit and periodic full checks.
+      - Evidence is real command output; mark real-data acceptance conditions without evidence as not passed.
+      - When a Stage brief exists, fill the evidence cell for this change's acceptance rows.
+      - Summarize changed capabilities, evidence and remaining risks; ask once before archiving unless the request already authorized it.
+      - Archiving a change is not delivery exit.

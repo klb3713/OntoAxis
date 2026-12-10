@@ -1,7 +1,7 @@
 # Delivery Runtime Acceptance
 
 > 状态：planning（2026-11-28 创建）。本 change 尚未实施：`tasks.md` 全部未勾选。**Stage 外独立 change**（不归属任何 Stage）。
-> 来源：负责人 2026-11-28 决策 —— Stage 2 采用 **Compose-only 直到正式发布**；S2-AC-08 整条移出 Stage 2，kind/k3d/ArgoCD 交付运行态验收（原 `stage-2-integration` 6.1–6.5、7.7、E2E-10）由本 change 承接。决策记录见 `docs/stages/stage-2-compose-only-amendment-plan.md`。
+> 来源：负责人 2026-11-28 决策 —— Stage 2 采用 **Compose-only 直到正式发布**；S2-AC-08 整条移出 Stage 2，kind/k3d/ArgoCD 交付运行态验收（原 `stage-2-integration` 6.1–6.5、7.7、E2E-10）由本 change 承接。决策与承接映射记录见 `docs/stages/stage-2-exit-report.md` §2（S2-AC-08 行）与 `docs/stages/stage-2-ontoaxis-runtime-brief.md` §9.5。
 
 ## Why
 

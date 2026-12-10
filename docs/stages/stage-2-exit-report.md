@@ -2,7 +2,7 @@
 
 状态：`exited`（2026-11-28 负责人 klb3713 确认）；Stage 2 退出条件已满足，`stage-2-integration` 已归档。
 日期：2026-11-25；E2E 数据同步 2026-11-28；退出确认 2026-11-28
-依据：`docs/stages/stage-2-ontoaxis-runtime-brief.md`、`docs/stages/stage-2-change-map.md`、`docs/stages/evidence/stage-2-integration.md`
+依据：`docs/stages/stage-2-ontoaxis-runtime-brief.md`、`docs/stages/evidence/stage-2-integration.md`
 
 ## 1. Stage 范围与波次
 
@@ -26,7 +26,7 @@
 | production-delivery | W2 | archived（2026-11-24） |
 | stage-2-integration | W3 | archived（2026-11-28；`openspec/changes/archive/2026-11-28-stage-2-integration`；skip_specs） |
 
-范围外在途 change（不属 Stage 2 退出判据；排除理由见 change-map §12 与 1.1 核对记录 `docs/stages/evidence/stage-2-integration/baseline/admission.md`）：`production-idp-staging`（真实 staging IdP）、`production-delivery-hardening`（生产级加固）、`jaeger-v2`（Jaeger v2 迁移）、`delivery-runtime-acceptance`（承接 S2-AC-08 交付运行态验收，2026-11-28 新建）。
+范围外在途 change（不属 Stage 2 退出判据；排除理由见 1.1 核对记录 `docs/stages/evidence/stage-2-integration/baseline/admission.md`）：`production-idp-staging`（真实 staging IdP）、`production-delivery-hardening`（生产级加固）、`jaeger-v2`（Jaeger v2 迁移）、`delivery-runtime-acceptance`（承接 S2-AC-08 交付运行态验收，2026-11-28 新建）。
 
 ## 3. Stage AC 证据表（S2-AC-01…11）
 
@@ -39,7 +39,7 @@
 | S2-AC-05 pipeline-kestra-dbt | profile 预检（`pipeline-profile.md`）；CI Kestra ACTIVE + Trino 200；**2026-11-28 本地 Compose E2E-06 11/11 通过**（`pipeline-dbt-7.2.md`：publish→run succeeded→dbt dataset 产出 `answer=42`）；2.5 合并验证已完成 | **passed（本地 Compose）** |
 | S2-AC-06 connector-runtime | CDC 运行（`connector-profile.md`）；CI Connect 18089 + 插件 pass=5/fail=0；2026-11-28 本地 Compose E2E-05 **23/23 通过**（`connector-runtime-7.2.md`：负向 16/16 + CDC→Iceberg→Trino 5 行一致）；CI `e2e-connector` 仍为 opt-in | **passed（本地 Compose；CI opt-in 备注）** |
 | S2-AC-07 object-search-meilisearch | 真实 PG16+Meili 集成 12 项、原生 HTTP 68/68、隔离 Compose E2E 73/73、CI `search-integration` 绿；**2026-11-28 同步**：Compose 全栈 E2E-04（outbox→Meili→搜索/重建）`e2e-search-outbox` 通过 | **passed-with-caveat** |
-| S2-AC-08 production-delivery | **已整条移出 Stage 2**（2026-11-28 负责人决策），由独立 change `delivery-runtime-acceptance` 承接；归属方 kind 证据保留在 `stage-2-production-delivery-kind.md` 作为既成事实 | **out of scope（整条移出）** |
+| S2-AC-08 production-delivery | **已整条移出 Stage 2**（2026-11-28 负责人决策），由独立 change [`delivery-runtime-acceptance`](../../openspec/changes/delivery-runtime-acceptance/) 承接（溯源：原 `stage-2-integration` 6.1–6.5、7.7）：6.1 Helm 部署→tasks 2.1/2.2（`kubectl get pods`、probe/PDB 对比日志）；6.2 ArgoCD 同步→1.2/3.1（`argocd app get`）；6.3 集群入口→2.3；6.4 备份恢复→4.1（恢复演练日志）；6.5 镜像回滚→4.2（tag/时间/health）；7.7 kind 栈 E2E 子集→5.1（E2E-01/02/10）。**全部 planned，未验证不得写 passed**；仅本地/受控 runner + 合成数据，不等于生产验收。归属方 kind 证据保留在 `stage-2-production-delivery-kind.md` 作为既成事实；与 `production-delivery-hardening`、`production-idp-staging`、`jaeger-v2` 分工不重复 | **out of scope（整条移出）** |
 | S2-AC-09 runtime-observability | Compose observability smoke 通过（5.3）；**2026-11-28 本地补齐**：`e2e-observability` 通过（1 metric series、1 trace、Perses 面板导入）+ SLO 面板截图、promtool 告警规则测试、12 条规则运行时加载、负载基线 300/20（974.74 req/s、p95 60.9ms、0 失败）见 `observability-7.4.md`；caveat 为本地合成流量 | **passed（本地 Compose）** |
 | S2-AC-10 生产 IdP | 已移出 Stage 2（`production-idp-staging`），本地合成 IdP 仅技术证据 | **out of scope（收缩口径）** |
 | S2-AC-11 证据与报告 | 证据索引（`docs/stages/evidence/stage-2-integration.md`）、CI 全绿 [45543404516](https://github.com/klb3713/OntoAxis/actions/runs/45543404516)、全栈 E2E run [45626955337](https://github.com/klb3713/OntoAxis/actions/runs/45626955337) / [45644525408](https://github.com/klb3713/OntoAxis/actions/runs/45644525408)、G3 记录 `docs/stages/evidence/stage-2-g3-gate-record.md`、本报告 | **passed（2026-11-28 负责人确认 G3 = pass、批准退出与归档）**；G2 已于 2026-11-25 登记 `pass` |
@@ -98,7 +98,6 @@
 ## 8. 文档同步清单（9.4）
 
 - `ARCHITECTURE.md` 15.x：待同步（状态表述需 owner 同意）
-- `docs/stages/stage-2-change-map.md`：G2 已登记、状态列已于 2026-11-25 更新；2026-11-28 更新 §12 归属与 `delivery-runtime-acceptance` 登记
 - `README.md`、`docs/getting-started/local-development.md`：待核对命令与端口
 - `docs/architecture/services-and-ports.md`：已补登 Kafka Connect 18089、Redpanda 19092、source-postgres 15434、Meilisearch 17700、search worker 18088/`ONTOAXIS_SEARCH_WORKER_PORT`
 

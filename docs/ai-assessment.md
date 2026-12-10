@@ -17,7 +17,7 @@
 | 循环 | 4b 契约实例 | 🟡 | `web/src/api/types.ts` 注释明确当前是手写 typed client 契约基线，待 `oa-contracts` 生成 OpenAPI/TS 客户端后替换；`web/src/api/rest-data-provider.ts:20-29` 因 proto 无 `google.api.http` 注解而手写 `RESOURCE_PATHS`；`web/src` 中未发现对 `web/src/generated` 的引用。已知债务，尚未到“前后端各写各的”不可验证程度。 |
 | 循环 | 5 并行实现 | 🟢 | `web/package.json` 有 `check`/`test`/`test:e2e`；`pnpm check` 通过，`pnpm test` 6 个文件 35/35 通过；`Makefile` 提供后端 build/test/test-race/vet/lint；前端 mock 模式与后端测试可独立跑通。 |
 | 循环 | 6 验证闭环 | 🟡 | `web/playwright.config.ts` 只有 chromium、无 screenshot/visual diff；`web/e2e` 只有行为 smoke/审批用例，无 `toHaveScreenshot`；`.github/workflows/ci.yml` 的 frontend job 只跑 check/build/test，Playwright 在单独的 `fullstack-e2e.yml`；无 Lighthouse/bundle budget。 |
-| 循环 | 7 加固交付 | 🟢 | `.github/workflows/ci.yml` 有 lint/test/build 卡口；`docs/stages/stage-2-change-batch-review.md` 等有 change 评审记录；`openspec/changes/archive/` 与 Stage exit report 提供归档/退出追溯；`AGENTS.md` 规定不自动批准/归档/宣布完成。 |
+| 循环 | 7 加固交付 | 🟢 | `.github/workflows/ci.yml` 有 lint/test/build 卡口；`openspec/changes/archive/` 与 Stage exit report 提供归档/退出追溯；`AGENTS.md`/`RUNBOOK.md` 规定车道判级与逐次确认，不自动批准/归档/宣布完成。 |
 
 ## 已知缺口（agent 必读）
 

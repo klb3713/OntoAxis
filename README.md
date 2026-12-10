@@ -4,7 +4,7 @@ OntoAxis 是面向企业的 Ontology 数据平台，围绕对象类型、对象�
 
 当前仓库已完成 **Stage 1：Core 一次性构建**（`exited`，2026-11-22）。九个业务模块、单进程 `ontoaxis-core`、OIDC/Keycloak、Trino、`oa-web` 与 Compose 本地闭环已落地。
 
-**Stage 2：真实运行时与生产入口** 已退出（`exited`，2026-11-28）。**Stage 3：工作台设计系统** 为 draft（2026-11-29 起），按 `web-quiet-desktop` change 实施中；范围与 AC 见 [`stage-3-workbench-design-system-brief.md`](docs/stages/stage-3-workbench-design-system-brief.md)。
+**Stage 2：真实运行时与生产入口** 已退出（`exited`，2026-11-28）。**Stage 3：工作台设计系统** 按 `web-quiet-desktop` change 实施中（G0 已确认，E 未确认）；一页 brief 见 [`stage-3-workbench-design-system-brief.md`](docs/stages/stage-3-workbench-design-system-brief.md)。
 
 ## 设计收益
 
@@ -19,11 +19,9 @@ OntoAxis 是面向企业的 Ontology 数据平台，围绕对象类型、对象�
 - [`SPEC.md`](SPEC.md)：平台基座的模块、配置、错误与迁移约定
 - [`AGENTS.md`](AGENTS.md)：协作规则、命令与安全边界
 - [`CLAUDE.md`](CLAUDE.md)：Claude Code 入口
-- [`docs/stages/stage-1-ontoaxis-core-brief.md`](docs/stages/stage-1-ontoaxis-core-brief.md)：Stage 1 范围与 AC
-- [`docs/stages/stage-1-change-map.md`](docs/stages/stage-1-change-map.md)：Stage 1 change 拆解
+- [`docs/stages/stage-1-ontoaxis-core-brief.md`](docs/stages/stage-1-ontoaxis-core-brief.md)：Stage 1 范围与 AC（exited）
 - [`docs/stages/stage-2-ontoaxis-runtime-brief.md`](docs/stages/stage-2-ontoaxis-runtime-brief.md)：Stage 2 范围与 AC（exited）
-- [`docs/stages/stage-2-change-map.md`](docs/stages/stage-2-change-map.md)：Stage 2 change 拆解
-- [`docs/stages/stage-3-workbench-design-system-brief.md`](docs/stages/stage-3-workbench-design-system-brief.md)：Stage 3 范围与 AC（draft）
+- [`docs/stages/stage-3-workbench-design-system-brief.md`](docs/stages/stage-3-workbench-design-system-brief.md)：Stage 3 范围与 AC（一页，G0 已确认）
 - [`docs/design/README.md`](docs/design/README.md)：界面设计与 Quiet Desktop 采用记录
 - [`quiet-desktop-design-system/README.md`](quiet-desktop-design-system/README.md)：设计系统参考包与来源说明
 - [`docs/workflow/RUNBOOK.md`](docs/workflow/RUNBOOK.md)：Stage 与 OpenSpec 工作流
@@ -56,7 +54,8 @@ gofmt -w cmd internal
 
 ## 开发流程
 
-1. 新功能、行为变化、接口/权限/数据语义变化：走 OpenSpec change（先 proposal + delta specs，再实施）。
-2. 行为不变的小修：走 Fast Track，保留测试和清晰提交说明。
-3. 阶段级交付：按 `docs/workflow/RUNBOOK.md` 的 Stage 流程管理范围、AC、证据与退出。
-4. 所有 OpenSpec 校验使用 `openspec validate --all --strict`。
+1. **Fast Track**：行为不变的小修（风格、文档、配置、行为等价 bug 修复），普通提交 + 验证。
+2. **light-change（默认）**：一个能力、一个行为边界的变更，走 OpenSpec `proposal.md` + delta spec + `tasks.md`；归档前确认一次，归档用 `openspec validate <change-name> --strict`。
+3. **Stage-lite**：一次交付需 ≥2 个 change、跨域/跨能力、新增安全/数据/公共 API 边界或跨会话时，才写一页 Stage brief（G0）并在退出时确认 E；证据写在 brief 的 AC 表。没有状态文件、追溯矩阵或门禁运行器。
+4. 红线（生产/预发、真实数据或凭据、公网暴露、关闭鉴权、`GRANT`/`REVOKE`、新基础设施、不可逆操作）每次都停并逐次确认；本地启停先跑 `python3 scripts/governance/check_env_level.py` 判级。
+5. 车道判级、确认点与命令见 [`docs/workflow/RUNBOOK.md`](docs/workflow/RUNBOOK.md)；规则见 [`AGENTS.md`](AGENTS.md)。`openspec validate --all --strict` 留给 Stage-lite 退出（E）与定期体检。

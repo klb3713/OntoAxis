@@ -1,69 +1,49 @@
-# Stage Brief 模板
+# Stage {{STAGE_NUMBER}} Brief：{{STAGE_TITLE}}
 
-> 使用说明：复制本文件到 `docs/stages/`，按 `stage-<序号>-<切片名>-brief.md` 命名，填写各节后删除本说明。
-> 状态从 `draft` 开始；只有负责人确认后才能改为 `approved`。
-> Stage brief 只写范围、AC、非目标、约束和退出条件，不写行为细节。
+> 日期：{{DATE}}　状态：draft
+> 触发原因：{{TRIGGER}}（≥2 个 change / 跨边界 / 跨会话 / 用户要求）
+> 依赖：{{DEPENDENCIES}}
 
 ## 1. 目的
 
-填写本 Stage 要解决的问题、业务价值和交付边界。
+{{PURPOSE}}
 
 ## 2. 范围
 
-### 2.1 本 Stage 交付
+- 交付：{{DELIVERABLE_1}}；{{DELIVERABLE_2}}
+- 不交付：{{NON_DELIVERY_1}}；{{NON_DELIVERY_2}}
+- 上游契约未定时：写进 §5 并指定承接 change，不作为本 Stage 的启动前置。
 
-- 列出可独立验收的交付项。
+## 3. 变更清单
 
-### 2.2 明确不交付
-
-- 列出本 Stage 明确不做的内容，防止范围蔓延。
-
-### 2.3 前置条件
-
-| 条件 | 说明 | 未满足时 |
+| 变更 | 能力 | 说明 |
 | --- | --- | --- |
-| 填写前置条件 | 说明依赖、环境或授权 | 说明降级或停止策略 |
+| `{{CHANGE_1}}` | `{{CAPABILITY_1}}` | {{CHANGE_DESCRIPTION_1}} |
 
-## 3. 领域与架构约束
+> 只有两个在途 change 写同一目录或同一 capability、或要并行执行时，才另建 `{{STAGE}}-change-map.md`（模板：`docs/workflow/templates/change-map.md`）。同一 capability 的 change 串行归档。
 
-- 引用 `ARCHITECTURE.md` 中与本 Stage 相关的职责边界和约束。
-- 不伪造认证、坐标、阈值、上游成功或真实数据证据。
+## 4. 验收条件
 
-## 4. 变更清单
-
-| 变更 | 能力 | 状态 | 说明 |
+| 编号 | 验收条件 | 承载 change | 证据（归档时填） |
 | --- | --- | --- | --- |
-| 填写 change 目录名 | 填写 capability 名 | proposed | 一句话说明行为变化 |
+| S{{STAGE_NUMBER}}-AC-01 | {{AC_1}} | `{{CHANGE_1}}` | {{EVIDENCE_1}} |
+| S{{STAGE_NUMBER}}-AC-02 | {{AC_2}} | `{{CHANGE_2}}` | {{EVIDENCE_2}} |
 
-## 5. 验收条件
+没有证据的 AC 只能写 `planned` 或 `not passed`，不能写 `verified`。
 
-| 编号 | 验收条件 | 主要证据 |
-| --- | --- | --- |
-| S<序号>-AC-01 | 可观察、可复核的验收条件 | 命令输出、测试报告或运行记录 |
-| S<序号>-AC-02 | 可观察、可复核的验收条件 | 命令输出、测试报告或运行记录 |
-
-## 6. 安全、数据与证据
-
-- 说明认证/授权、数据分类、真实数据使用边界。
-- 未签核规则/阈值只能输出技术结果，不能判定业务合格。
-
-## 7. 退出条件
-
-1. 所有必需 changes 已归档；
-2. 所有 AC 有可复核证据；
-3. `openspec validate --all --strict` 通过；
-4. Stage 报告记录环境、命令、偏差、遗留；
-5. 文档同步完成；
-6. 负责人确认退出。
-
-## 8. 开放决策
+## 5. 开放决策
 
 | 编号 | 问题 | 影响 | 处理 |
 | --- | --- | --- | --- |
-| S<序号>-D1 | 填写开放问题 | 说明影响 | 说明裁决方式与期限 |
+| S{{STAGE_NUMBER}}-D1 | {{OPEN_DECISION_1}} | {{DECISION_IMPACT_1}} | {{DECISION_HANDLING_1}} |
 
-## 9. 参考
+## 6. 退出条件
 
-- `ARCHITECTURE.md`
-- `docs/workflow/RUNBOOK.md`
-- `openspec/changes/<change-name>/proposal.md`
+1. 必需 change 已归档；
+2. 每条 AC 有证据，或标 `not passed`；
+3. 本人确认。
+
+## 7. 确认记录
+
+- G0（范围与 AC）：{{G0_STATUS}}
+- E（退出）：{{E_STATUS}}

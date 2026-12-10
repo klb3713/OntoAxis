@@ -38,14 +38,14 @@
 - [x] 5.2 全量 `pnpm check/test/build`、Playwright E2E；验证：命令输出（40/40、21/21）。
 - [x] 5.3 更新 `docs/design/` 与 `AGENTS.md` 真源表；验证：文档审阅。
 - [x] 5.4 运行 `openspec validate --all --strict`；验证：22/22 通过。
-- [ ] 5.5 完成 Stage 3 报告、人工全页面键盘/对比度走查、负责人评审与归档；验证：报告与评审记录。
+- [ ] 5.5 完成 S3-AC-05 全页面键盘/对比度人工走查，并把证据回填到 Stage 3 brief 的 AC 表；验证：走查记录与 brief AC 表一致（E 确认与归档另行进行）。
 
 ## 6. 主题与深色
 
 - [x] 6.1 新增 `theme.ts` 与 `ThemeSelect`：`system/light/dark`、localStorage 持久化、`data-theme` 应用；验证：5 条 theme 单测。
 - [x] 6.2 接入顶栏与登录页；`index.html` 预应用主题避免刷新闪烁；验证：登录页/顶栏主题 E2E、刷新持久化。
 - [x] 6.3 深色验收：全部页面 1440/1280 截图；对比度 token 记录；验证：`theme-*` 截图。
-- [x] 6.4 更新 Stage 3 AC、spec delta、design、traceability；验证：`openspec validate --all --strict`。
+- [x] 6.4 更新 Stage 3 AC、spec delta、design 与 Stage brief 的 AC 表；验证：`openspec validate --all --strict`。
 
 ## 证据（2026-11-29）
 
@@ -55,4 +55,4 @@
 - `pnpm test:e2e`：21/21（含主题持久化/跟随系统/顶部切换）。
 - `openspec validate --all --strict`：22/22。
 - 截图：`web/test-results/visual/final-*-1440.png`、`final-*-1280.png`、`theme-light-*`、`theme-dark-*`、`final-ontology-modal-1440.png`、`final-datasets-preview-1440.png`。
-- 未提交；未归档；Stage 3 仍为 draft。
+- 未提交；未归档；Stage 3 brief 为 `in_progress`（G0 已确认，E 未确认）。

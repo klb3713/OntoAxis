@@ -1,6 +1,6 @@
 # Tasks: Jaeger v1 → v2 迁移
 
-> 状态：规划产物。全部任务未开始；**本 change 不属于 Stage 2**（见 change map §12），实施需 Stage 3 立项或独立授权。
+> 状态：规划产物。全部任务未开始；**本 change 不属于 Stage 2**（见 `docs/stages/stage-2-exit-report.md` §2 范围外 change），实施需 Stage 3 立项或独立授权。
 
 ## 1. 版本与依赖治理
 
