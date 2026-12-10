@@ -7,10 +7,10 @@ export function NotFoundPage() {
   return (
     <div className="page">
       <PageHeader title={t("notFound.title")} description={t("notFound.description")} />
-      <section className="card">
-        <div className="empty-state">
-          <p className="empty-state__code">404</p>
-          <Link className="button button--primary" to="/projects">{t("notFound.back")}</Link>
+      <section className="qd-card">
+        <div className="oa-empty">
+          <p className="oa-empty__code">404</p>
+          <Link className="qd-button qd-button--primary" to="/projects">{t("notFound.back")}</Link>
         </div>
       </section>
     </div>

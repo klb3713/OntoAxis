@@ -4,6 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="OntoAxis 元轴 — 企业级 Ontology 数据平台核心工作台" />
+    <script>
+      (() => {
+        try {
+          const value = localStorage.getItem("ontoaxis.web.theme");
+          const root = document.documentElement;
+          if (value === "light" || value === "dark") root.dataset.theme = value;
+          else root.removeAttribute("data-theme");
+        } catch {
+          // 存储不可用时使用系统偏好。
+        }
+      })();
+    </script>
     <title>OntoAxis 元轴 · 核心工作台</title>
   </head>
   <body>

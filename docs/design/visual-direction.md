@@ -1,6 +1,7 @@
 # 视觉方向 — “坐标轴 / 规格表”
 
-> 状态：draft（2026-11-25）
+> 状态：**已被取代（2026-11-29）**，保留为历史方向。
+> 取代原因：负责人选择“路线 C：整包采用 Quiet Desktop”。当前真源见 [quiet-desktop-adoption.md](quiet-desktop-adoption.md) 与 [Stage 3 brief](../stages/stage-3-workbench-design-system-brief.md)。
 > 上游：[brief.md](brief.md)、[information-architecture.md](information-architecture.md)
 > 下接：[tokens.md](tokens.md)
 > 这是一个**待验证的方向假设**，不是最终皮肤，也不是品牌方案。

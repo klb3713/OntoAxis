@@ -87,13 +87,13 @@ export function ApprovalDetail({ approvalId, onDecided }: ApprovalDetailProps) {
   const disabled = !isPending || isSubmitting;
 
   return (
-    <div className="form">
-      <div className="toolbar toolbar--compact">
+    <div className="oa-form">
+      <div className="oa-inline-field">
         <span className={approvalStatusBadgeClass(task.status)}>{t(`approvals.status.${task.status}`)}</span>
-        <code className="cell-muted">{task.id}</code>
+        <code className="oa-entity__id">{task.id}</code>
       </div>
 
-      <dl className="meta-grid">
+      <dl className="oa-meta-grid">
         <div>
           <dt>{t("approvals.columnExecution")}</dt>
           <dd>
@@ -131,17 +131,18 @@ export function ApprovalDetail({ approvalId, onDecided }: ApprovalDetailProps) {
       </dl>
 
       {decisionError ? (
-        <div className="form-error" role="alert">
-          {decisionError}
+        <div className="oa-notice oa-notice--danger" role="alert">
+          <div className="oa-notice__body">{decisionError}</div>
         </div>
       ) : null}
 
-      <p className="cell-muted">{isPending ? t("approvals.pendingHint") : t("approvals.decidedHint")}</p>
+      <p className="oa-muted">{isPending ? t("approvals.pendingHint") : t("approvals.decidedHint")}</p>
 
-      <label className="field">
+      <label className="oa-label">
         <span>{t("approvals.comment")}</span>
         <textarea
           rows={3}
+          className="qd-field"
           value={comment}
           placeholder={t("approvals.commentPlaceholder")}
           disabled={disabled}
@@ -149,10 +150,10 @@ export function ApprovalDetail({ approvalId, onDecided }: ApprovalDetailProps) {
         />
       </label>
 
-      <div className="toolbar toolbar--compact">
+      <div className="oa-inline-field">
         <button
           type="button"
-          className="button button--primary"
+          className="qd-button qd-button--primary"
           disabled={disabled}
           onClick={() => void handleDecision("approve")}
         >
@@ -160,7 +161,7 @@ export function ApprovalDetail({ approvalId, onDecided }: ApprovalDetailProps) {
         </button>
         <button
           type="button"
-          className="button button--secondary"
+          className="qd-button"
           disabled={disabled}
           onClick={() => void handleDecision("reject")}
         >

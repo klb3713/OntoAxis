@@ -1,8 +1,9 @@
 # 设计 token 初稿
 
-> 状态：draft（2026-11-25）
+> 状态：**已被取代（2026-11-29）**，保留为历史方案。
+> 取代原因：负责人选择“路线 C：整包采用 Quiet Desktop”。当前 token 真源是 `web/src/styles/quiet/tokens.css`，`--oa-*` 仅作迁移桥；见 [quiet-desktop-adoption.md](quiet-desktop-adoption.md)。
 > 上游：[visual-direction.md](visual-direction.md)
-> 本文是**提案**，尚未写入 `web/`。落码时以单独 change/Fast Track 评审，并附截图证据。
+> 本文是**历史提案**，不再作为实施依据。
 
 ## 1. 命名与分层
 

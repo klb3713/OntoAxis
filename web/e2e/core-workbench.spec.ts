@@ -26,6 +26,28 @@ test.describe("登录", () => {
     await expect(page.getByRole("alert")).toHaveText("请输入有效的邮箱地址");
     await expect(page).toHaveURL(/\/login$/);
   });
+
+  test("主题设置持久化并支持跟随系统", async ({ page }) => {
+    await page.goto("/login");
+    await page.getByLabel("主题").selectOption("dark");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+
+    await page.getByLabel("主题").selectOption("system");
+    expect(await page.locator("html").getAttribute("data-theme")).toBeNull();
+
+    await page.emulateMedia({ colorScheme: "dark" });
+    await expect
+      .poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor))
+      .toBe("rgb(26, 26, 30)");
+
+    await page.emulateMedia({ colorScheme: "light" });
+    await expect
+      .poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor))
+      .toBe("rgb(244, 244, 246)");
+  });
 });
 
 test.describe("核心工作台", () => {
@@ -57,6 +79,14 @@ test.describe("核心工作台", () => {
     await expect(page.getByLabel("SQL 编辑器")).toBeVisible();
   });
 
+  test("顶部主题设置切换深色并持久化", async ({ page }) => {
+    await page.getByLabel("主题").selectOption("dark");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  });
+
   test("创建项目后列表出现新记录", async ({ page }) => {
     const projectName = `e2e-${Date.now().toString(36)}`;
 
@@ -72,6 +102,12 @@ test.describe("核心工作台", () => {
     await expect(dialog).toBeHidden();
     await expect(page.getByText("项目已创建")).toBeVisible();
     await expect(page.getByRole("cell", { name: projectName })).toBeVisible();
+  });
+
+  test("搜索项目按名称过滤", async ({ page }) => {
+    await page.getByLabel("搜索").fill("客户");
+    await expect(page.getByRole("cell", { name: /客户 360/ })).toBeVisible();
+    await expect(page.getByRole("cell", { name: /供应链分析/ })).toBeHidden();
   });
 
   test("选择对象后展示属性详情与原始 JSON", async ({ page }) => {
@@ -186,5 +222,17 @@ test.describe("核心工作台", () => {
     await page.getByRole("button", { name: "执行查询" }).click();
 
     await expect(page.getByRole("alert")).toContainText("当前只支持 SELECT 查询");
+  });
+
+  test("对话框焦点陷阱与关闭归还", async ({ page }) => {
+    const trigger = page.getByRole("button", { name: "新建项目" });
+    await trigger.click();
+    const dialog = page.getByRole("dialog", { name: "新建项目" });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "关闭" })).toBeFocused();
+
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
   });
 });

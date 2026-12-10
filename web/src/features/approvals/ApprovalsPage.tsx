@@ -63,26 +63,26 @@ export function ApprovalsPage() {
 
   return (
     <div className="page">
-      <PageHeader eyebrow={t("app.stage")} title={t("approvals.title")} description={t("approvals.description")} />
+      <PageHeader title={t("approvals.title")} description={t("approvals.description")} />
 
       {notice ? (
-        <div className="inline-notice" role="status">
-          {notice}
-          <button type="button" className="inline-notice__close" aria-label={t("common.close")} onClick={() => setNotice(null)}>
+        <div className="oa-notice oa-notice--success" role="status">
+          <div className="oa-notice__body">{notice}</div>
+          <button type="button" className="qd-icon-button" aria-label={t("common.close")} onClick={() => setNotice(null)}>
             ×
           </button>
         </div>
       ) : null}
 
-      <section className="card">
-        <div className="tabs" role="tablist" aria-label={t("approvals.filterLabel")}>
+      <section className="qd-card">
+        <div className="oa-tabs" role="tablist" aria-label={t("approvals.filterLabel")}>
           {FILTERS.map((filter) => (
             <button
               key={filter}
               type="button"
               role="tab"
               aria-selected={statusFilter === filter}
-              className={`tab${statusFilter === filter ? " tab--active" : ""}`}
+              className="oa-tab"
               onClick={() => handleFilterChange(filter)}
             >
               {t(FILTER_LABEL_KEYS[filter])}
@@ -90,8 +90,8 @@ export function ApprovalsPage() {
           ))}
         </div>
 
-        <div className="toolbar">
-          <span className="toolbar__count">{t("common.total", { count: total })}</span>
+        <div className="oa-toolbar">
+          <span className="oa-count">{t("common.total", { count: total })}</span>
         </div>
 
         {listQuery.query.isLoading ? <LoadingBlock /> : null}
@@ -104,8 +104,8 @@ export function ApprovalsPage() {
 
         {items.length > 0 ? (
           <>
-            <div className="table-wrap">
-              <table className="data-table">
+            <div className="qd-table-wrap">
+              <table className="qd-table oa-table">
                 <thead>
                   <tr>
                     <th>{t("approvals.columnExecution")}</th>
@@ -120,20 +120,20 @@ export function ApprovalsPage() {
                   {items.map((task) => (
                     <tr key={task.id}>
                       <td>
-                        <code className="truncate" title={task.executionId}>
+                        <code className="oa-truncate" title={task.executionId}>
                           {truncateId(task.executionId)}
                         </code>
                       </td>
                       <td>{task.stepIndex}</td>
-                      <td className="cell-muted">{formatDateTime(task.requestedAt)}</td>
-                      <td className="cell-muted">{formatDateTime(task.deadlineAt)}</td>
+                      <td className="oa-muted">{formatDateTime(task.requestedAt)}</td>
+                      <td className="oa-muted">{formatDateTime(task.deadlineAt)}</td>
                       <td>
                         <span className={approvalStatusBadgeClass(task.status)}>{t(`approvals.status.${task.status}`)}</span>
                       </td>
                       <td>
                         <button
                           type="button"
-                          className="button button--ghost button--sm"
+                          className="qd-button qd-button--text"
                           onClick={() => setSelectedId(task.id)}
                         >
                           {t("approvals.view")}

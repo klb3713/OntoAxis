@@ -30,19 +30,21 @@ export function AuthCallbackPage() {
   }, [authAdapter, navigate, t]);
 
   return (
-    <div className="callback-page">
-      <section className="card callback-card">
-        <p className="login-hero__eyebrow">{t("app.name")}</p>
+    <div className="oa-callback">
+      <section className="qd-card oa-callback__card">
+        <p className="oa-muted">{t("app.name")}</p>
         <h1>{t("authCallback.title")}</h1>
         {error ? (
           <>
-            <div className="form-error" role="alert">{error}</div>
-            <Link className="button button--primary" to="/login">{t("authCallback.backToLogin")}</Link>
+            <div className="oa-notice oa-notice--danger" role="alert">
+              <div className="oa-notice__body">{error}</div>
+            </div>
+            <Link className="qd-button qd-button--primary" to="/login">{t("authCallback.backToLogin")}</Link>
           </>
         ) : (
           <>
-            <div className="spinner" aria-hidden="true" />
-            <p className="hint">{t("authCallback.completing")}</p>
+            <div className="oa-spinner" aria-hidden="true" />
+            <p className="oa-muted">{t("authCallback.completing")}</p>
           </>
         )}
       </section>

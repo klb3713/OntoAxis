@@ -144,56 +144,56 @@ export function OntologyPage() {
   return (
     <div className="page">
       <PageHeader
-        eyebrow={t("app.stage")}
         title={t("ontology.title")}
         description={t("ontology.description")}
         actions={
-          <button type="button" className="button button--primary" onClick={openObjectTypeModal}>
+          <button type="button" className="qd-button qd-button--primary" onClick={openObjectTypeModal}>
             <span aria-hidden="true">＋</span> {t("ontology.addObjectType")}
           </button>
         }
       />
 
       {notice ? (
-        <div className="inline-notice" role="status">
-          {notice}
-          <button type="button" className="inline-notice__close" aria-label={t("common.close")} onClick={() => setNotice(null)}>
+        <div className="oa-notice oa-notice--success" role="status">
+          <div className="oa-notice__body">{notice}</div>
+          <button type="button" className="qd-icon-button" aria-label={t("common.close")} onClick={() => setNotice(null)}>
             ×
           </button>
         </div>
       ) : null}
 
-      <div className="tabs" role="tablist" aria-label={t("ontology.title")}>
+      <div className="oa-tabs" role="tablist" aria-label={t("ontology.title")}>
         <button
           type="button"
           role="tab"
           aria-selected={tab === "object-types"}
-          className={`tab${tab === "object-types" ? " tab--active" : ""}`}
+          className="oa-tab"
           onClick={() => setTab("object-types")}
         >
           {t("ontology.objectTypes")}
-          <span className="tab__count">{objectTypes.length}</span>
+          <span className="oa-tab__count">{objectTypes.length}</span>
         </button>
         <button
           type="button"
           role="tab"
           aria-selected={tab === "link-types"}
-          className={`tab${tab === "link-types" ? " tab--active" : ""}`}
+          className="oa-tab"
           onClick={() => setTab("link-types")}
         >
           {t("ontology.linkTypes")}
-          <span className="tab__count">{linkTypes.length}</span>
+          <span className="oa-tab__count">{linkTypes.length}</span>
         </button>
       </div>
 
       {tab === "object-types" ? (
-        <div className="ontology-layout">
-          <section className="card ontology-list">
-            <div className="toolbar toolbar--compact">
-              <label className="search-field search-field--sm">
-                <span className="search-field__icon" aria-hidden="true">⌕</span>
+        <div className="oa-split oa-split--list">
+          <section className="qd-card">
+            <div className="oa-toolbar">
+              <label className="oa-search">
+                <span className="oa-search__icon" aria-hidden="true">⌕</span>
                 <input
                   type="search"
+                  className="qd-field oa-search__input"
                   value={search}
                   placeholder={t("ontology.searchPlaceholder")}
                   aria-label={t("common.search")}
@@ -208,44 +208,45 @@ export function OntologyPage() {
             {!objectTypesQuery.query.isLoading && objectTypes.length === 0 ? (
               <EmptyBlock title={t("ontology.emptyObjectTypes")} />
             ) : null}
-            <div className="ontology-list__items">
+            <div className="qd-list oa-ontology-items">
               {objectTypes.map((objectType) => (
                 <button
                   key={objectType.id}
                   type="button"
-                  className={`ontology-item${objectType.id === activeId ? " ontology-item--active" : ""}`}
+                  aria-pressed={objectType.id === activeId}
+                  className={`qd-row oa-ontology-item${objectType.id === activeId ? " is-selected" : ""}`}
                   onClick={() => setActiveId(objectType.id)}
                 >
-                  <span className="ontology-item__glyph" aria-hidden="true">⬡</span>
-                  <span className="ontology-item__body">
+                  <span className="oa-ontology-item__glyph" aria-hidden="true">⬡</span>
+                  <span className="oa-ontology-item__body">
                     <strong>{objectType.displayName}</strong>
                     <code>{objectType.name}</code>
                   </span>
-                  <span className="ontology-item__meta">{t("ontology.fieldCount", { count: objectType.properties.length })}</span>
+                  <span className="oa-ontology-item__meta">{t("ontology.fieldCount", { count: objectType.properties.length })}</span>
                 </button>
               ))}
             </div>
           </section>
 
-          <section className="card ontology-detail">
+          <section className="qd-card">
             {!activeObjectType ? (
               <EmptyBlock title={t("ontology.selectHint")} />
             ) : (
               <>
-                <header className="detail-header">
+                <header className="oa-detail-header">
                   <div>
-                    <div className="detail-header__eyebrow">
-                      <span className="badge badge--violet">{t("ontology.objectTypes")}</span>
+                    <div className="oa-detail-header__meta">
+                      <span className="qd-chip qd-chip--accent">{t("ontology.objectTypes")}</span>
                       <code>{activeObjectType.name}</code>
                     </div>
-                    <h2>{activeObjectType.displayName}</h2>
-                    <p className="cell-muted">{activeObjectType.description || "—"}</p>
+                    <h2 className="oa-detail-title">{activeObjectType.displayName}</h2>
+                    <p className="oa-detail-description">{activeObjectType.description || "—"}</p>
                   </div>
-                  <button type="button" className="button button--secondary button--sm" onClick={openPropertyModal}>
+                  <button type="button" className="qd-button" onClick={openPropertyModal}>
                     ＋ {t("ontology.addProperty")}
                   </button>
                 </header>
-                <dl className="meta-grid">
+                <dl className="oa-meta-grid">
                   <div>
                     <dt>{t("ontology.primaryKey")}</dt>
                     <dd><code>{activeObjectType.primaryKeyProperty || "—"}</code></dd>
@@ -255,52 +256,54 @@ export function OntologyPage() {
                     <dd>{formatDateTime(activeObjectType.updatedAt)}</dd>
                   </div>
                 </dl>
-                <h3 className="section-title">
-                  {t("ontology.properties")}
-                  <span className="section-title__count">{activeObjectType.properties.length}</span>
-                </h3>
-                {activeObjectType.properties.length === 0 ? (
-                  <EmptyBlock title={t("ontology.emptyProperties")} />
-                ) : (
-                  <div className="table-wrap">
-                    <table className="data-table data-table--compact">
-                      <thead>
-                        <tr>
-                          <th>{t("ontology.propertyName")}</th>
-                          <th>{t("ontology.propertyDisplayName")}</th>
-                          <th>{t("ontology.propertyType")}</th>
-                          <th>{t("ontology.required")}</th>
-                          <th>{t("ontology.unique")}</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {activeObjectType.properties.map((property) => (
-                          <tr key={property.id}>
-                            <td><code>{property.name}</code></td>
-                            <td>{property.displayName}</td>
-                            <td><span className="badge badge--neutral">{property.propertyType}</span></td>
-                            <td>{property.required ? "✓" : "—"}</td>
-                            <td>{property.unique ? "✓" : "—"}</td>
+                <div className="qd-section">
+                  <h3 className="qd-section__heading">
+                    {t("ontology.properties")}
+                    <span className="qd-chip qd-chip--outline">{activeObjectType.properties.length}</span>
+                  </h3>
+                  {activeObjectType.properties.length === 0 ? (
+                    <EmptyBlock title={t("ontology.emptyProperties")} />
+                  ) : (
+                    <div className="qd-table-wrap">
+                      <table className="qd-table oa-table">
+                        <thead>
+                          <tr>
+                            <th>{t("ontology.propertyName")}</th>
+                            <th>{t("ontology.propertyDisplayName")}</th>
+                            <th>{t("ontology.propertyType")}</th>
+                            <th>{t("ontology.required")}</th>
+                            <th>{t("ontology.unique")}</th>
                           </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
+                        </thead>
+                        <tbody>
+                          {activeObjectType.properties.map((property) => (
+                            <tr key={property.id}>
+                              <td><code>{property.name}</code></td>
+                              <td>{property.displayName}</td>
+                              <td><span className="qd-chip qd-chip--outline">{property.propertyType}</span></td>
+                              <td>{property.required ? "✓" : "—"}</td>
+                              <td>{property.unique ? "✓" : "—"}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </div>
               </>
             )}
           </section>
         </div>
       ) : (
-        <section className="card">
+        <section className="qd-card">
           {linkTypesQuery.query.isLoading ? <LoadingBlock /> : null}
           {linkTypesQuery.query.isError ? (
             <ErrorBlock error={linkTypesQuery.query.error} onRetry={() => void linkTypesQuery.query.refetch()} />
           ) : null}
           {!linkTypesQuery.query.isLoading && linkTypes.length === 0 ? <EmptyBlock title={t("ontology.noLinks")} /> : null}
           {linkTypes.length > 0 ? (
-            <div className="table-wrap">
-              <table className="data-table">
+            <div className="qd-table-wrap">
+              <table className="qd-table oa-table">
                 <thead>
                   <tr>
                     <th>{t("common.displayName")}</th>
@@ -317,7 +320,7 @@ export function OntologyPage() {
                       <td><code>{linkType.name}</code></td>
                       <td>{objectTypeName(linkType.sourceTypeId)}</td>
                       <td>{objectTypeName(linkType.targetTypeId)}</td>
-                      <td className="cell-muted">{formatDateTime(linkType.updatedAt)}</td>
+                      <td className="oa-muted">{formatDateTime(linkType.updatedAt)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -333,39 +336,46 @@ export function OntologyPage() {
         onClose={() => setObjectTypeOpen(false)}
         footer={
           <>
-            <button type="button" className="button button--ghost" onClick={() => setObjectTypeOpen(false)}>
+            <button type="button" className="qd-button qd-button--quiet" onClick={() => setObjectTypeOpen(false)}>
               {t("common.cancel")}
             </button>
-            <button type="submit" form="create-object-type-form" className="button button--primary" disabled={createObjectType.mutation.isPending}>
+            <button type="submit" form="create-object-type-form" className="qd-button qd-button--primary" disabled={createObjectType.mutation.isPending}>
               {createObjectType.mutation.isPending ? t("common.loading") : t("common.create")}
             </button>
           </>
         }
       >
-        <form id="create-object-type-form" className="form" onSubmit={handleCreateObjectType}>
-          {formError ? <div className="form-error" role="alert">{formError}</div> : null}
-          <label className="field">
+        <form id="create-object-type-form" className="oa-form" onSubmit={handleCreateObjectType}>
+          {formError ? (
+            <div className="oa-notice oa-notice--danger" role="alert">
+              <div className="oa-notice__body">{formError}</div>
+            </div>
+          ) : null}
+          <label className="oa-label">
             <span>{t("ontology.name")}</span>
             <input
               required
+              className="qd-field"
               value={objectTypeForm.name}
               placeholder={t("ontology.namePlaceholder")}
               onChange={(event) => setObjectTypeForm({ ...objectTypeForm, name: event.target.value })}
             />
           </label>
-          <label className="field">
+          <label className="oa-label">
             <span>{t("ontology.displayName")}</span>
             <input
               required
+              className="qd-field"
               value={objectTypeForm.displayName}
               placeholder={t("ontology.displayNamePlaceholder")}
               onChange={(event) => setObjectTypeForm({ ...objectTypeForm, displayName: event.target.value })}
             />
           </label>
-          <label className="field">
+          <label className="oa-label">
             <span>{t("common.description")}</span>
             <textarea
               rows={3}
+              className="qd-field"
               value={objectTypeForm.description}
               placeholder={t("ontology.descriptionPlaceholder")}
               onChange={(event) => setObjectTypeForm({ ...objectTypeForm, description: event.target.value })}
@@ -380,38 +390,45 @@ export function OntologyPage() {
         onClose={() => setPropertyOpen(false)}
         footer={
           <>
-            <button type="button" className="button button--ghost" onClick={() => setPropertyOpen(false)}>
+            <button type="button" className="qd-button qd-button--quiet" onClick={() => setPropertyOpen(false)}>
               {t("common.cancel")}
             </button>
-            <button type="submit" form="create-property-form" className="button button--primary" disabled={createProperty.mutation.isPending}>
+            <button type="submit" form="create-property-form" className="qd-button qd-button--primary" disabled={createProperty.mutation.isPending}>
               {createProperty.mutation.isPending ? t("common.loading") : t("common.save")}
             </button>
           </>
         }
       >
-        <form id="create-property-form" className="form" onSubmit={handleCreateProperty}>
-          {formError ? <div className="form-error" role="alert">{formError}</div> : null}
-          <label className="field">
+        <form id="create-property-form" className="oa-form" onSubmit={handleCreateProperty}>
+          {formError ? (
+            <div className="oa-notice oa-notice--danger" role="alert">
+              <div className="oa-notice__body">{formError}</div>
+            </div>
+          ) : null}
+          <label className="oa-label">
             <span>{t("ontology.propertyName")}</span>
             <input
               required
+              className="qd-field"
               value={propertyForm.name}
               placeholder={t("ontology.propertyNamePlaceholder")}
               onChange={(event) => setPropertyForm({ ...propertyForm, name: event.target.value })}
             />
           </label>
-          <label className="field">
+          <label className="oa-label">
             <span>{t("ontology.propertyDisplayName")}</span>
             <input
               required
+              className="qd-field"
               value={propertyForm.displayName}
               placeholder={t("ontology.propertyDisplayNamePlaceholder")}
               onChange={(event) => setPropertyForm({ ...propertyForm, displayName: event.target.value })}
             />
           </label>
-          <label className="field">
+          <label className="oa-label">
             <span>{t("ontology.propertyType")}</span>
             <select
+              className="qd-field"
               value={propertyForm.propertyType}
               onChange={(event) => setPropertyForm({ ...propertyForm, propertyType: event.target.value })}
             >
@@ -421,8 +438,8 @@ export function OntologyPage() {
               <option value="datetime">{t("ontology.propertyTypeDatetime")}</option>
             </select>
           </label>
-          <div className="field-row">
-            <label className="checkbox">
+          <div className="oa-inline-field">
+            <label className="oa-checkbox">
               <input
                 type="checkbox"
                 checked={propertyForm.required}
@@ -430,7 +447,7 @@ export function OntologyPage() {
               />
               <span>{t("ontology.required")}</span>
             </label>
-            <label className="checkbox">
+            <label className="oa-checkbox">
               <input
                 type="checkbox"
                 checked={propertyForm.unique}

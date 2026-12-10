@@ -52,6 +52,8 @@ test.describe("审批中心", () => {
       const dialog = page.getByRole("dialog", { name: "审批详情" });
       await dialog.getByRole("button", { name: "批准", exact: true }).click();
       await expect(page.getByRole("status")).toContainText("已批准，状态已从服务端刷新。");
+      await dialog.getByRole("button", { name: "关闭" }).click();
+      await expect(dialog).toBeHidden();
     }
     await expect(page.getByText("当前筛选条件下没有审批任务。")).toBeVisible();
   });

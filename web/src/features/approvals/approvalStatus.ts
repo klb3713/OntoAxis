@@ -1,15 +1,15 @@
 import type { ApprovalStatus } from "../../api/types";
 
-const STATUS_BADGE_CLASS: Record<ApprovalStatus, string> = {
-  pending: "badge badge--amber",
-  approved: "badge badge--green",
-  rejected: "badge badge--neutral",
-  expired: "badge badge--neutral",
+const STATUS_CHIP_CLASS: Record<ApprovalStatus, string> = {
+  pending: "qd-chip qd-chip--warning",
+  approved: "qd-chip qd-chip--success",
+  rejected: "qd-chip qd-chip--outline",
+  expired: "qd-chip qd-chip--outline",
 };
 
-/** 审批状态 → 现有 badge 样式；拒绝/过期没有红色 badge，使用中性色。 */
+/** 审批状态 → QD chip 样式；状态文字始终与颜色一起呈现。 */
 export function approvalStatusBadgeClass(status: ApprovalStatus): string {
-  return STATUS_BADGE_CLASS[status];
+  return STATUS_CHIP_CLASS[status];
 }
 
 /** 长 UUID 在列表里截断显示，完整值通过 title 暴露。 */

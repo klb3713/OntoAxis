@@ -54,13 +54,14 @@ export function ObjectExplorerPage() {
 
   return (
     <div className="page">
-      <PageHeader eyebrow={t("app.stage")} title={t("explorer.title")} description={t("explorer.description")} />
+      <PageHeader title={t("explorer.title")} description={t("explorer.description")} />
 
-      <section className="card">
-        <div className="toolbar">
-          <label className="field field--inline">
-            <span>{t("explorer.selectType")}</span>
+      <section className="qd-card">
+        <div className="oa-toolbar">
+          <label className="oa-inline-field">
+            <span className="oa-muted">{t("explorer.selectType")}</span>
             <select
+              className="qd-field qd-field--compact"
               aria-label={t("explorer.selectType")}
               value={selectedTypeId}
               onChange={(event) => setSelectedTypeId(event.target.value)}
@@ -73,17 +74,18 @@ export function ObjectExplorerPage() {
               ))}
             </select>
           </label>
-          <label className="search-field">
-            <span className="search-field__icon" aria-hidden="true">⌕</span>
+          <label className="oa-search">
+            <span className="oa-search__icon" aria-hidden="true">⌕</span>
             <input
               type="search"
+              className="qd-field oa-search__input"
               value={search}
               placeholder={t("explorer.searchPlaceholder")}
               aria-label={t("common.search")}
               onChange={(event) => setSearch(event.target.value)}
             />
           </label>
-          <span className="toolbar__count">{t("explorer.totalObjects", { count: objectsQuery.query.data?.total ?? 0 })}</span>
+          <span className="oa-count">{t("explorer.totalObjects", { count: objectsQuery.query.data?.total ?? 0 })}</span>
         </div>
 
         {objectTypesQuery.query.isLoading || objectsQuery.query.isLoading ? <LoadingBlock /> : null}
@@ -95,13 +97,13 @@ export function ObjectExplorerPage() {
         ) : null}
 
         {!objectsQuery.query.isLoading && !objectsQuery.query.isError ? (
-          <div className="explorer-layout">
-            <div className="explorer-list">
+          <div className="oa-split oa-split--detail">
+            <div>
               {objects.length === 0 ? (
                 <EmptyBlock title={t("explorer.empty")} />
               ) : (
-                <div className="table-wrap">
-                  <table className="data-table data-table--selectable">
+                <div className="qd-table-wrap">
+                  <table className="qd-table oa-table">
                     <thead>
                       <tr>
                         <th>{t("explorer.objectId")}</th>
@@ -118,11 +120,22 @@ export function ObjectExplorerPage() {
                           className={object.id === selectedObjectId ? "is-selected" : undefined}
                           onClick={() => setSelectedObjectId(object.id)}
                         >
-                          <td><code>{object.id}</code></td>
+                          <td>
+                            <button
+                              type="button"
+                              className="oa-row-link"
+                              onClick={(event) => {
+                                event.stopPropagation();
+                                setSelectedObjectId(object.id);
+                              }}
+                            >
+                              {object.id}
+                            </button>
+                          </td>
                           {displayColumns.map((property) => (
                             <td key={property.id}>{formatValue(object.properties[property.name])}</td>
                           ))}
-                          <td><span className="badge badge--neutral">v{object.version}</span></td>
+                          <td><span className="qd-chip qd-chip--outline">v{object.version}</span></td>
                         </tr>
                       ))}
                     </tbody>
@@ -131,19 +144,21 @@ export function ObjectExplorerPage() {
               )}
             </div>
 
-            <aside className="explorer-detail">
+            <aside className="qd-card oa-inspector">
               {!selectedObject ? (
                 <EmptyBlock title={t("explorer.selectObject")} />
               ) : (
                 <>
-                  <div className="detail-header detail-header--stacked">
+                  <header className="oa-detail-header">
                     <div>
-                      <p className="detail-header__eyebrow">{t("explorer.detailTitle")}</p>
-                      <h2>{activeType?.displayName ?? selectedObject.objectTypeId}</h2>
-                      <code>{selectedObject.id}</code>
+                      <div className="oa-detail-header__meta">
+                        <span className="qd-chip qd-chip--accent">{t("explorer.detailTitle")}</span>
+                      </div>
+                      <h2 className="oa-detail-title">{activeType?.displayName ?? selectedObject.objectTypeId}</h2>
+                      <code className="oa-entity__id">{selectedObject.id}</code>
                     </div>
-                  </div>
-                  <dl className="meta-grid meta-grid--single">
+                  </header>
+                  <dl className="oa-meta-grid">
                     <div>
                       <dt>{t("explorer.version")}</dt>
                       <dd>v{selectedObject.version}</dd>
@@ -153,17 +168,21 @@ export function ObjectExplorerPage() {
                       <dd>{formatDateTime(selectedObject.updatedAt)}</dd>
                     </div>
                   </dl>
-                  <h3 className="section-title">{t("explorer.properties")}</h3>
-                  <div className="property-list">
-                    {Object.entries(selectedObject.properties).map(([key, value]) => (
-                      <div className="property-row" key={key}>
-                        <span className="property-row__key">{key}</span>
-                        <span className="property-row__value">{formatValue(value)}</span>
-                      </div>
-                    ))}
+                  <div className="qd-section">
+                    <h3 className="qd-section__heading">{t("explorer.properties")}</h3>
+                    <div className="oa-property-list">
+                      {Object.entries(selectedObject.properties).map(([key, value]) => (
+                        <div className="oa-property-row" key={key}>
+                          <span className="oa-property-row__key">{key}</span>
+                          <span className="oa-property-row__value">{formatValue(value)}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                  <h3 className="section-title">{t("explorer.rawJson")}</h3>
-                  <pre className="json-block">{JSON.stringify(selectedObject.properties, null, 2)}</pre>
+                  <div className="qd-section">
+                    <h3 className="qd-section__heading">{t("explorer.rawJson")}</h3>
+                    <pre className="json-block">{JSON.stringify(selectedObject.properties, null, 2)}</pre>
+                  </div>
                 </>
               )}
             </aside>

@@ -13,21 +13,21 @@ export function Pagination({ page, totalPages, total, onChange }: PaginationProp
   const safeTotalPages = Math.max(1, totalPages);
 
   return (
-    <div className="pagination">
-      <span className="pagination__total">{t("common.total", { count: total })}</span>
-      <div className="pagination__controls">
+    <div className="oa-pagination">
+      <span>{t("common.total", { count: total })}</span>
+      <div className="oa-pagination__controls">
         <button
           type="button"
-          className="button button--ghost button--sm"
+          className="qd-button qd-button--text"
           disabled={page <= 1}
           onClick={() => onChange(page - 1)}
         >
           {t("common.previous")}
         </button>
-        <span className="pagination__page">{t("common.page", { page, totalPages: safeTotalPages })}</span>
+        <span>{t("common.page", { page, totalPages: safeTotalPages })}</span>
         <button
           type="button"
-          className="button button--ghost button--sm"
+          className="qd-button qd-button--text"
           disabled={page >= safeTotalPages}
           onClick={() => onChange(page + 1)}
         >

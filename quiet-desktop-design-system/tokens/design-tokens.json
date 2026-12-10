@@ -1,0 +1,366 @@
+{
+  "name": "Quiet Desktop Design System",
+  "version": "1.0.0",
+  "description": "A framework-agnostic, Magpie-inspired soft-minimal UI system. Source-derived values and extensions are documented separately.",
+  "provenance": {
+    "source": "https://github.com/yetone/magpie",
+    "primary_file": "internal/gui/assets/app.css",
+    "classification": "mixed-source-and-extension",
+    "details": "Source-derived values are marked sourceFaithful=true. Generic scale values are recommendations, not upstream Magpie tokens."
+  },
+  "themes": {
+    "light": {
+      "color": {
+        "canvas": {
+          "value": "#f4f4f6",
+          "sourceFaithful": true
+        },
+        "surface": {
+          "value": "#ffffff",
+          "sourceFaithful": true
+        },
+        "surfaceRaised": {
+          "value": "#f9f9fb",
+          "sourceFaithful": true
+        },
+        "control": {
+          "value": "#f1f1f4",
+          "sourceFaithful": true
+        },
+        "controlHover": {
+          "value": "#e9e9ee",
+          "sourceFaithful": true
+        },
+        "segmentTrack": {
+          "value": "#e6e6eb",
+          "sourceFaithful": true
+        },
+        "border": {
+          "value": "#e3e3e8",
+          "sourceFaithful": true
+        },
+        "borderSubtle": {
+          "value": "#ececf0",
+          "sourceFaithful": true
+        },
+        "text": {
+          "value": "#1c1c21",
+          "sourceFaithful": true
+        },
+        "textSecondary": {
+          "value": "#4b4b53",
+          "sourceFaithful": true
+        },
+        "textMuted": {
+          "value": "#85858d",
+          "sourceFaithful": true
+        },
+        "textFaint": {
+          "value": "#b9b9c2",
+          "sourceFaithful": true
+        },
+        "controlText": {
+          "value": "#63636b",
+          "sourceFaithful": true
+        },
+        "accent": {
+          "value": "#4f46e5",
+          "sourceFaithful": true
+        },
+        "accentSoft": {
+          "value": "#eeedfd",
+          "sourceFaithful": true
+        },
+        "accentForeground": {
+          "value": "#ffffff",
+          "sourceFaithful": true
+        },
+        "selection": {
+          "value": "#ecebfb",
+          "sourceFaithful": true
+        },
+        "success": {
+          "value": "#189a58",
+          "sourceFaithful": true
+        },
+        "successSoft": {
+          "value": "#e4f6ec",
+          "sourceFaithful": true
+        },
+        "danger": {
+          "value": "#d64545",
+          "sourceFaithful": true
+        },
+        "dangerSoft": {
+          "value": "#fbe9e9",
+          "sourceFaithful": true
+        },
+        "warning": {
+          "value": "#b45309",
+          "sourceFaithful": true
+        },
+        "warningSoft": {
+          "value": "#fbf0df",
+          "sourceFaithful": true
+        },
+        "drift": {
+          "value": "#ce2c31",
+          "sourceFaithful": true
+        },
+        "driftSoft": {
+          "value": "#feebec",
+          "sourceFaithful": true
+        }
+      },
+      "chartSeries": [
+        "#4f46e5",
+        "#0ea5e9",
+        "#10b981",
+        "#f59e0b",
+        "#ec4899",
+        "#8b5cf6",
+        "#64748b"
+      ],
+      "chartColorBlind": [
+        "#0072b2",
+        "#e69f00",
+        "#009e73",
+        "#d55e00",
+        "#cc79a7",
+        "#56b4e9",
+        "#64748b"
+      ]
+    },
+    "dark": {
+      "color": {
+        "canvas": {
+          "value": "#1a1a1e",
+          "sourceFaithful": true
+        },
+        "surface": {
+          "value": "#232327",
+          "sourceFaithful": true
+        },
+        "surfaceRaised": {
+          "value": "#1f1f23",
+          "sourceFaithful": true
+        },
+        "control": {
+          "value": "#2d2d33",
+          "sourceFaithful": true
+        },
+        "controlHover": {
+          "value": "#36363d",
+          "sourceFaithful": true
+        },
+        "segmentTrack": {
+          "value": "rgba(255,255,255,.035)",
+          "sourceFaithful": true
+        },
+        "border": {
+          "value": "#333339",
+          "sourceFaithful": true
+        },
+        "borderSubtle": {
+          "value": "#2c2c32",
+          "sourceFaithful": true
+        },
+        "text": {
+          "value": "#ededf1",
+          "sourceFaithful": true
+        },
+        "textSecondary": {
+          "value": "#b9b9c1",
+          "sourceFaithful": true
+        },
+        "textMuted": {
+          "value": "#9c9ca6",
+          "sourceFaithful": true
+        },
+        "textFaint": {
+          "value": "#90909a",
+          "sourceFaithful": true
+        },
+        "controlText": {
+          "value": "#a1a1aa",
+          "sourceFaithful": true
+        },
+        "accent": {
+          "value": "#a5b4fc",
+          "sourceFaithful": true
+        },
+        "accentSoft": {
+          "value": "#2b2c47",
+          "sourceFaithful": true
+        },
+        "accentForeground": {
+          "value": "#14142a",
+          "sourceFaithful": true
+        },
+        "selection": {
+          "value": "#33345a",
+          "sourceFaithful": true
+        },
+        "success": {
+          "value": "#6fd99b",
+          "sourceFaithful": true
+        },
+        "successSoft": {
+          "value": "#1e3a2b",
+          "sourceFaithful": true
+        },
+        "danger": {
+          "value": "#f28b82",
+          "sourceFaithful": true
+        },
+        "dangerSoft": {
+          "value": "#45272a",
+          "sourceFaithful": true
+        },
+        "warning": {
+          "value": "#f2b544",
+          "sourceFaithful": true
+        },
+        "warningSoft": {
+          "value": "#3f3220",
+          "sourceFaithful": true
+        },
+        "drift": {
+          "value": "#ff9592",
+          "sourceFaithful": true
+        },
+        "driftSoft": {
+          "value": "#3b1219",
+          "sourceFaithful": true
+        }
+      },
+      "chartSeries": [
+        "#a5b4fc",
+        "#7dd3fc",
+        "#6ee7b7",
+        "#fcd34d",
+        "#f9a8d4",
+        "#c4b5fd",
+        "#94a3b8"
+      ],
+      "chartColorBlind": [
+        "#56b4e9",
+        "#fbbf24",
+        "#2dd4bf",
+        "#fb7185",
+        "#e879f9",
+        "#f0e442",
+        "#94a3b8"
+      ]
+    }
+  },
+  "typography": {
+    "fontUI": {
+      "value": "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, system-ui, sans-serif",
+      "sourceFaithful": true
+    },
+    "fontMono": {
+      "value": "ui-monospace, SF Mono, Menlo, Consolas, monospace",
+      "sourceFaithful": true
+    },
+    "base": {
+      "fontSize": "13px",
+      "lineHeight": 1.4,
+      "sourceFaithful": true
+    },
+    "supporting": {
+      "fontSize": "11.5-12px",
+      "lineHeight": 1.45,
+      "sourceFaithful": "inferred from repeated Magpie component styles"
+    },
+    "control": {
+      "fontSize": "12-12.5px",
+      "sourceFaithful": "inferred from repeated Magpie component styles"
+    }
+  },
+  "layout": {
+    "headerHeight": {
+      "value": "46px",
+      "sourceFaithful": true
+    },
+    "macosHeaderHeight": {
+      "value": "50px",
+      "sourceFaithful": true
+    },
+    "sidebarWidth": {
+      "value": "212px",
+      "sourceFaithful": true
+    },
+    "compactSidebarWidth": {
+      "value": "184px",
+      "sourceFaithful": true
+    },
+    "compactSidebarAt": {
+      "value": "859px",
+      "sourceFaithful": true
+    },
+    "contentMax": {
+      "value": "1200px",
+      "sourceFaithful": true
+    },
+    "pageInset": {
+      "value": "12px",
+      "sourceFaithful": true
+    },
+    "desktopPageInset": {
+      "value": "16px",
+      "sourceFaithful": true
+    },
+    "spacingScale": {
+      "values": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        32,
+        40,
+        48
+      ],
+      "unit": "px",
+      "sourceFaithful": false,
+      "note": "Normalized extension. Magpie uses local spacing values, not a published global scale."
+    }
+  },
+  "radius": {
+    "sourceFaithfulValues": {
+      "nav": "7px",
+      "segmentedTrack": "8px",
+      "segmentedThumb": "6px",
+      "list": "12px",
+      "popover": "11px",
+      "dialog": "14px"
+    },
+    "normalizedExtension": {
+      "xs": "4px",
+      "sm": "6px",
+      "md": "8px",
+      "lg": "12px",
+      "xl": "14px",
+      "2xl": "16px",
+      "pill": "999px"
+    }
+  },
+  "motion": {
+    "duration": {
+      "fast": "120ms",
+      "normal": "160ms",
+      "selection": "240ms",
+      "page": "240ms",
+      "navigationMorph": "320ms"
+    },
+    "easing": {
+      "standard": "cubic-bezier(.25,.1,.25,1)",
+      "out": "cubic-bezier(.22,1,.36,1)",
+      "navigationMorph": "cubic-bezier(.77,0,.175,1)"
+    },
+    "sourceFaithfulNotes": "Magpie uses small control transitions around 120-240ms and a .32s navigation morph; normalized names and defaults are extensions."
+  },
+  "formatVersion": "1.0.0"
+}

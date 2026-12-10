@@ -1,0 +1,232 @@
+/* Quiet Desktop tokens.
+   Color, type and layout values marked source-faithful are extracted from
+   Magpie's internal/gui/assets/app.css. The normalized spacing/radius/motion
+   aliases are reusable extensions documented in DESIGN_SYSTEM.md. */
+
+:root {
+  color-scheme: light dark;
+
+  /* Source-faithful: light surfaces */
+  --qd-canvas: #f4f4f6;
+  --qd-surface: #ffffff;
+  --qd-surface-raised: #f9f9fb;
+  --qd-control: #f1f1f4;
+  --qd-control-hover: #e9e9ee;
+  --qd-segment-track: #e6e6eb;
+  --qd-segment-thumb: var(--qd-surface);
+  --qd-segment-edge: 0 1px 2px rgba(0, 0, 0, .14), 0 0 0 .5px rgba(0, 0, 0, .08);
+  --qd-border: #e3e3e8;
+  --qd-border-subtle: #ececf0;
+
+  /* Source-faithful: text */
+  --qd-text: #1c1c21;
+  --qd-text-secondary: #4b4b53;
+  --qd-text-muted: #85858d;
+  --qd-text-faint: #b9b9c2;
+  --qd-control-text: #63636b;
+
+  /* Source-faithful: accent and semantic states */
+  --qd-accent: #4f46e5;
+  --qd-accent-soft: #eeedfd;
+  --qd-accent-foreground: #ffffff;
+  --qd-selection: #ecebfb;
+  --qd-mark: var(--qd-text);
+  --qd-success: #189a58;
+  --qd-success-soft: #e4f6ec;
+  --qd-danger: #d64545;
+  --qd-danger-soft: #fbe9e9;
+  --qd-warning: #b45309;
+  --qd-warning-soft: #fbf0df;
+  --qd-drift: #ce2c31;
+  --qd-drift-soft: #feebec;
+
+  /* Source-faithful: overlays and elevation */
+  --qd-popover-surface: rgba(255, 255, 255, .94);
+  --qd-shadow-popover: 0 16px 44px rgba(20, 22, 30, .16), 0 2px 8px rgba(20, 22, 30, .06), 0 0 0 .5px rgba(20, 22, 30, .1);
+  --qd-shadow-card: 0 0 0 1px rgba(0, 0, 0, .05), 0 1px 2px rgba(0, 0, 0, .04);
+  --qd-shadow-dialog: 0 0 0 1px var(--qd-border), 0 24px 60px rgba(0, 0, 0, .32), 0 2px 8px rgba(0, 0, 0, .12);
+  --qd-shadow-segment: var(--qd-segment-edge);
+
+  /* Source-faithful: platform font stacks and base typography */
+  --qd-font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --qd-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --qd-font-size-base: 13px;
+  --qd-line-height-base: 1.4;
+
+  /* Source-faithful geometry plus normalized aliases */
+  --qd-header-height: 46px;
+  --qd-header-height-macos: 50px;
+  --qd-sidebar-width: 212px;
+  --qd-sidebar-width-compact: 184px;
+  --qd-content-max: 1200px;
+  --qd-page-inset: 12px;
+  --qd-page-inset-desktop: 16px;
+
+  /* Extension: 4px spacing scale (Magpie does not publish a global scale). */
+  --qd-space-1: 4px;
+  --qd-space-2: 8px;
+  --qd-space-3: 12px;
+  --qd-space-4: 16px;
+  --qd-space-5: 20px;
+  --qd-space-6: 24px;
+  --qd-space-8: 32px;
+  --qd-space-10: 40px;
+  --qd-space-12: 48px;
+
+  /* Extension: reusable radius scale, grounded in Magpie's local radii. */
+  --qd-radius-xs: 4px;
+  --qd-radius-sm: 6px;
+  --qd-radius-md: 8px;
+  --qd-radius-lg: 12px;
+  --qd-radius-xl: 14px;
+  --qd-radius-2xl: 16px;
+  --qd-radius-pill: 999px;
+
+  /* Source-faithful values used by Magpie components. */
+  --qd-radius-nav: 7px;
+  --qd-radius-segment-track: 8px;
+  --qd-radius-segment-thumb: 6px;
+  --qd-radius-list: 12px;
+  --qd-radius-popover: 11px;
+  --qd-radius-dialog: 14px;
+
+  /* Extension: named easing values. The nav morph curve below is source-faithful. */
+  --qd-duration-fast: 120ms;
+  --qd-duration-normal: 160ms;
+  --qd-duration-selection: 240ms;
+  --qd-duration-page: 240ms;
+  --qd-duration-morph: 320ms;
+  --qd-ease-standard: cubic-bezier(.25, .1, .25, 1);
+  --qd-ease-out: cubic-bezier(.22, 1, .36, 1);
+  --qd-ease-morph: cubic-bezier(.77, 0, .175, 1);
+
+  /* Source-faithful default chart palette (7 series). */
+  --qd-chart-1: #4f46e5;
+  --qd-chart-2: #0ea5e9;
+  --qd-chart-3: #10b981;
+  --qd-chart-4: #f59e0b;
+  --qd-chart-5: #ec4899;
+  --qd-chart-6: #8b5cf6;
+  --qd-chart-7: #64748b;
+
+  /* Source-faithful color-blind palette (Okabe–Ito-inspired). */
+  --qd-chart-cb-1: #0072b2;
+  --qd-chart-cb-2: #e69f00;
+  --qd-chart-cb-3: #009e73;
+  --qd-chart-cb-4: #d55e00;
+  --qd-chart-cb-5: #cc79a7;
+  --qd-chart-cb-6: #56b4e9;
+  --qd-chart-cb-7: #64748b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --qd-canvas: #1a1a1e;
+    --qd-surface: #232327;
+    --qd-surface-raised: #1f1f23;
+    --qd-control: #2d2d33;
+    --qd-control-hover: #36363d;
+    --qd-segment-track: rgba(255, 255, 255, .035);
+    --qd-segment-thumb: rgba(255, 255, 255, .15);
+    --qd-segment-edge: inset 0 .5px 0 rgba(255, 255, 255, .08), 0 1px 2px rgba(0, 0, 0, .3);
+    --qd-border: #333339;
+    --qd-border-subtle: #2c2c32;
+    --qd-text: #ededf1;
+    --qd-text-secondary: #b9b9c1;
+    --qd-text-muted: #9c9ca6;
+    --qd-text-faint: #90909a;
+    --qd-control-text: #a1a1aa;
+    --qd-accent: #a5b4fc;
+    --qd-accent-soft: #2b2c47;
+    --qd-accent-foreground: #14142a;
+    --qd-selection: #33345a;
+    --qd-mark: var(--qd-text);
+    --qd-success: #6fd99b;
+    --qd-success-soft: #1e3a2b;
+    --qd-danger: #f28b82;
+    --qd-danger-soft: #45272a;
+    --qd-warning: #f2b544;
+    --qd-warning-soft: #3f3220;
+    --qd-drift: #ff9592;
+    --qd-drift-soft: #3b1219;
+    --qd-popover-surface: rgba(38, 38, 43, .96);
+    --qd-shadow-popover: 0 16px 44px rgba(0, 0, 0, .55), 0 2px 8px rgba(0, 0, 0, .3), 0 0 0 .5px rgba(255, 255, 255, .1);
+    --qd-shadow-card: inset 0 0 0 1px rgba(255, 255, 255, .06);
+    --qd-shadow-dialog: 0 0 0 1px rgba(255, 255, 255, .08), 0 24px 60px rgba(0, 0, 0, .56), 0 2px 8px rgba(0, 0, 0, .32);
+    --qd-chart-1: #a5b4fc;
+    --qd-chart-2: #7dd3fc;
+    --qd-chart-3: #6ee7b7;
+    --qd-chart-4: #fcd34d;
+    --qd-chart-5: #f9a8d4;
+    --qd-chart-6: #c4b5fd;
+    --qd-chart-7: #94a3b8;
+    --qd-chart-cb-1: #56b4e9;
+    --qd-chart-cb-2: #fbbf24;
+    --qd-chart-cb-3: #2dd4bf;
+    --qd-chart-cb-4: #fb7185;
+    --qd-chart-cb-5: #e879f9;
+    --qd-chart-cb-6: #f0e442;
+    --qd-chart-cb-7: #94a3b8;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --qd-canvas: #1a1a1e;
+  --qd-surface: #232327;
+  --qd-surface-raised: #1f1f23;
+  --qd-control: #2d2d33;
+  --qd-control-hover: #36363d;
+  --qd-segment-track: rgba(255, 255, 255, .035);
+  --qd-segment-thumb: rgba(255, 255, 255, .15);
+  --qd-segment-edge: inset 0 .5px 0 rgba(255, 255, 255, .08), 0 1px 2px rgba(0, 0, 0, .3);
+  --qd-border: #333339;
+  --qd-border-subtle: #2c2c32;
+  --qd-text: #ededf1;
+  --qd-text-secondary: #b9b9c1;
+  --qd-text-muted: #9c9ca6;
+  --qd-text-faint: #90909a;
+  --qd-control-text: #a1a1aa;
+  --qd-accent: #a5b4fc;
+  --qd-accent-soft: #2b2c47;
+  --qd-accent-foreground: #14142a;
+  --qd-selection: #33345a;
+  --qd-mark: var(--qd-text);
+  --qd-success: #6fd99b;
+  --qd-success-soft: #1e3a2b;
+  --qd-danger: #f28b82;
+  --qd-danger-soft: #45272a;
+  --qd-warning: #f2b544;
+  --qd-warning-soft: #3f3220;
+  --qd-drift: #ff9592;
+  --qd-drift-soft: #3b1219;
+  --qd-popover-surface: rgba(38, 38, 43, .96);
+  --qd-shadow-popover: 0 16px 44px rgba(0, 0, 0, .55), 0 2px 8px rgba(0, 0, 0, .3), 0 0 0 .5px rgba(255, 255, 255, .1);
+  --qd-shadow-card: inset 0 0 0 1px rgba(255, 255, 255, .06);
+  --qd-shadow-dialog: 0 0 0 1px rgba(255, 255, 255, .08), 0 24px 60px rgba(0, 0, 0, .56), 0 2px 8px rgba(0, 0, 0, .32);
+  --qd-chart-1: #a5b4fc;
+  --qd-chart-2: #7dd3fc;
+  --qd-chart-3: #6ee7b7;
+  --qd-chart-4: #fcd34d;
+  --qd-chart-5: #f9a8d4;
+  --qd-chart-6: #c4b5fd;
+  --qd-chart-7: #94a3b8;
+  --qd-chart-cb-1: #56b4e9;
+  --qd-chart-cb-2: #fbbf24;
+  --qd-chart-cb-3: #2dd4bf;
+  --qd-chart-cb-4: #fb7185;
+  --qd-chart-cb-5: #e879f9;
+  --qd-chart-cb-6: #f0e442;
+  --qd-chart-cb-7: #94a3b8;
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-colorblind="true"] {
+  --qd-chart-1: var(--qd-chart-cb-1);
+  --qd-chart-2: var(--qd-chart-cb-2);
+  --qd-chart-3: var(--qd-chart-cb-3);
+  --qd-chart-4: var(--qd-chart-cb-4);
+  --qd-chart-5: var(--qd-chart-cb-5);
+  --qd-chart-6: var(--qd-chart-cb-6);
+  --qd-chart-7: var(--qd-chart-cb-7);
+}

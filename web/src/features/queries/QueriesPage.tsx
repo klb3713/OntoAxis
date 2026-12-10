@@ -102,27 +102,30 @@ export function QueriesPage() {
 
   return (
     <div className="page">
-      <PageHeader eyebrow={t("app.stage")} title={t("queries.title")} description={t("queries.description")} />
+      <PageHeader title={t("queries.title")} description={t("queries.description")} />
 
       {notice ? (
-        <div className="inline-notice" role="status">
-          {notice}
-          <button type="button" className="inline-notice__close" aria-label={t("common.close")} onClick={() => setNotice(null)}>
+        <div className="oa-notice oa-notice--success" role="status">
+          <div className="oa-notice__body">{notice}</div>
+          <button type="button" className="qd-icon-button" aria-label={t("common.close")} onClick={() => setNotice(null)}>
             ×
           </button>
         </div>
       ) : null}
 
-      <div className="queries-layout">
-        <section className="card saved-queries">
-          <div className="card-heading">
-            <h2>{t("queries.saved")}</h2>
-            <span className="badge badge--neutral">{savedQueries.length}</span>
+      <div className="oa-split oa-split--workbench">
+        <section className="qd-card">
+          <div className="oa-toolbar">
+            <h2 className="qd-section__heading">
+              {t("queries.saved")}
+              <span className="qd-chip qd-chip--outline">{savedQueries.length}</span>
+            </h2>
           </div>
-          <label className="search-field search-field--sm">
-            <span className="search-field__icon" aria-hidden="true">⌕</span>
+          <label className="oa-search">
+            <span className="oa-search__icon" aria-hidden="true">⌕</span>
             <input
               type="search"
+              className="qd-field oa-search__input"
               value={search}
               placeholder={t("common.searchPlaceholder")}
               aria-label={t("common.search")}
@@ -131,82 +134,90 @@ export function QueriesPage() {
           </label>
           {savedQuery.query.isLoading ? <LoadingBlock /> : null}
           {!savedQuery.query.isLoading && savedQueries.length === 0 ? <EmptyBlock title={t("queries.emptySaved")} /> : null}
-          <div className="saved-queries__list">
+          <div className="qd-list oa-saved-list">
             {savedQueries.map((query) => (
-              <button key={query.id} type="button" className="saved-query" onClick={() => loadSaved(query)}>
-                <span className="saved-query__name">{query.name}</span>
-                <code className="saved-query__sql">{query.sql}</code>
+              <button key={query.id} type="button" className="qd-row oa-saved-item" onClick={() => loadSaved(query)}>
+                <span className="qd-row__body">
+                  <span className="oa-saved-item__name">{query.name}</span>
+                  <code className="oa-saved-item__sql">{query.sql}</code>
+                </span>
               </button>
             ))}
           </div>
-          <p className="hint">{t("queries.loadHint")}</p>
+          <p className="oa-muted">{t("queries.loadHint")}</p>
         </section>
 
-        <section className="card query-workbench">
-          <div className="card-heading">
-            <h2>{t("queries.editor")}</h2>
-            <div className="button-row">
-              <button type="button" className="button button--ghost button--sm" onClick={openSave}>
+        <section className="qd-card">
+          <div className="oa-toolbar">
+            <h2 className="qd-section__heading">{t("queries.editor")}</h2>
+            <div className="oa-inline-field">
+              <button type="button" className="qd-button qd-button--text" onClick={openSave}>
                 {t("queries.save")}
               </button>
-              <button type="button" className="button button--secondary button--sm" onClick={() => void handleExplain()} disabled={explainMutation.mutation.isPending}>
+              <button type="button" className="qd-button" onClick={() => void handleExplain()} disabled={explainMutation.mutation.isPending}>
                 {t("queries.explain")}
               </button>
-              <button type="button" className="button button--primary button--sm" onClick={() => void handleRun()} disabled={executeMutation.mutation.isPending}>
+              <button type="button" className="qd-button qd-button--primary" onClick={() => void handleRun()} disabled={executeMutation.mutation.isPending}>
                 {executeMutation.mutation.isPending ? t("queries.running") : t("queries.run")}
               </button>
             </div>
           </div>
 
           <textarea
-            className="sql-editor"
+            className="oa-code-editor"
             aria-label={t("queries.editor")}
             value={sql}
             spellCheck={false}
             onChange={(event) => setSql(event.target.value)}
             placeholder={t("queries.sqlPlaceholder")}
           />
-          <p className="hint">{t("queries.limit")}</p>
+          <p className="oa-muted">{t("queries.limit")}</p>
 
-          {error ? <div className="form-error" role="alert">{error}</div> : null}
+          {error ? (
+            <div className="oa-notice oa-notice--danger" role="alert">
+              <div className="oa-notice__body">{error}</div>
+            </div>
+          ) : null}
           {plan ? (
-            <div className="query-plan">
-              <h3 className="section-title">{t("queries.explainTitle")}</h3>
+            <div className="qd-section">
+              <h3 className="qd-section__heading">{t("queries.explainTitle")}</h3>
               <pre className="json-block">{plan}</pre>
             </div>
           ) : null}
 
-          <h3 className="section-title">{t("queries.results")}</h3>
-          {!result ? (
-            <EmptyBlock title={t("queries.emptyResults")} />
-          ) : (
-            <>
-              <div className="preview-meta">
-                <span className="badge badge--green">{t("queries.rowCount", { count: result.rowCount })}</span>
-                <span className="badge badge--neutral">{t("queries.elapsed", { ms: result.elapsedMs })}</span>
-              </div>
-              <div className="table-wrap table-wrap--scroll">
-                <table className="data-table data-table--compact">
-                  <thead>
-                    <tr>
-                      {result.columns.map((column) => (
-                        <th key={column}>{column}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {result.rows.map((row, rowIndex) => (
-                      <tr key={rowIndex}>
-                        {row.map((cell, cellIndex) => (
-                          <td key={cellIndex}>{cell === null || cell === undefined ? "—" : String(cell)}</td>
+          <div className="qd-section">
+            <h3 className="qd-section__heading">{t("queries.results")}</h3>
+            {!result ? (
+              <EmptyBlock title={t("queries.emptyResults")} />
+            ) : (
+              <>
+                <div className="oa-inline-field">
+                  <span className="qd-chip qd-chip--success">{t("queries.rowCount", { count: result.rowCount })}</span>
+                  <span className="qd-chip qd-chip--outline">{t("queries.elapsed", { ms: result.elapsedMs })}</span>
+                </div>
+                <div className="qd-table-wrap oa-table-wrap--scroll">
+                  <table className="qd-table oa-table">
+                    <thead>
+                      <tr>
+                        {result.columns.map((column) => (
+                          <th key={column}>{column}</th>
                         ))}
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </>
-          )}
+                    </thead>
+                    <tbody>
+                      {result.rows.map((row, rowIndex) => (
+                        <tr key={rowIndex}>
+                          {row.map((cell, cellIndex) => (
+                            <td key={cellIndex}>{cell === null || cell === undefined ? "—" : String(cell)}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
+            )}
+          </div>
         </section>
       </div>
 
@@ -216,20 +227,21 @@ export function QueriesPage() {
         onClose={() => setSaveOpen(false)}
         footer={
           <>
-            <button type="button" className="button button--ghost" onClick={() => setSaveOpen(false)}>
+            <button type="button" className="qd-button qd-button--quiet" onClick={() => setSaveOpen(false)}>
               {t("common.cancel")}
             </button>
-            <button type="submit" form="save-query-form" className="button button--primary" disabled={createSavedQuery.mutation.isPending}>
+            <button type="submit" form="save-query-form" className="qd-button qd-button--primary" disabled={createSavedQuery.mutation.isPending}>
               {createSavedQuery.mutation.isPending ? t("common.loading") : t("common.save")}
             </button>
           </>
         }
       >
-        <form id="save-query-form" className="form" onSubmit={handleSave}>
-          <label className="field">
+        <form id="save-query-form" className="oa-form" onSubmit={handleSave}>
+          <label className="oa-label">
             <span>{t("queries.queryName")}</span>
             <input
               required
+              className="qd-field"
               value={saveName}
               placeholder={t("queries.queryNamePlaceholder")}
               onChange={(event) => setSaveName(event.target.value)}

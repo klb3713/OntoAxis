@@ -1,0 +1,54 @@
+/* Framework-neutral base layer. Load after tokens.css. */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body { min-height: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  color: var(--qd-text);
+  background: var(--qd-canvas);
+  font: 400 var(--qd-font-size-base) / var(--qd-line-height-base) var(--qd-font-ui);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled, input:disabled, select:disabled, textarea:disabled { cursor: not-allowed; }
+a { color: var(--qd-accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+:where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="hidden"], [type="file"], [type="color"], [type="button"], [type="submit"]), textarea, select) {
+  min-width: 0;
+  color: var(--qd-text);
+  background: var(--qd-surface);
+  border: 1px solid var(--qd-border);
+  border-radius: 7px;
+}
+:where(input, textarea, select)::placeholder { color: var(--qd-text-faint); }
+:where(button, input, textarea, select, a, [tabindex]):focus-visible {
+  outline: 2px solid var(--qd-accent);
+  outline-offset: 1px;
+}
+
+::selection { color: var(--qd-text); background: var(--qd-selection); }
+code, pre, kbd, samp { font-family: var(--qd-font-mono); }
+code { font-size: .9em; }
+pre { overflow: auto; }
+.num, [data-numeric="true"] { font-variant-numeric: tabular-nums; }
+.muted { color: var(--qd-text-muted); }
+.secondary { color: var(--qd-text-secondary); }
+.faint { color: var(--qd-text-faint); }
+
+/* Let content in flex/grid children shrink instead of forcing page overflow. */
+.qd-min-zero { min-width: 0; min-height: 0; }
+.qd-truncate { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qd-wrap-anywhere { overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+  }
+}

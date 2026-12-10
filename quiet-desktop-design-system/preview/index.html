@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiet Desktop — Design System Preview</title>
+  <link rel="stylesheet" href="../styles/quiet.css">
+  <style>
+    .preview-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:6px; }
+    .preview-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .preview-stat-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+    .preview-brandmark { width:22px;height:22px;border-radius:7px;background:var(--qd-accent);color:var(--qd-accent-foreground);display:grid;place-items:center;font-weight:700;font-size:12px; }
+    .preview-topline { display:flex;align-items:center;gap:8px; }
+    .preview-bars { height:6px;background:var(--qd-control);border-radius:99px;overflow:hidden;margin-top:8px; }
+    .preview-bars i { display:block;height:100%;width:68%;background:var(--qd-success);border-radius:99px; }
+    .preview-swatch { width:100%;height:24px;border-radius:6px;border:1px solid var(--qd-border); }
+    .preview-color-grid { display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px; }
+    .preview-color-grid span { display:block;height:24px;border-radius:5px; }
+    @media(max-width:800px){.preview-grid{grid-template-columns:1fr}.preview-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:520px){.preview-stat-grid{grid-template-columns:1fr 1fr}.preview-color-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+  <div class="qd-app">
+    <aside class="qd-sidebar">
+      <div class="qd-sidebar__brand"><span class="preview-brandmark">Q</span><span>Quiet Desktop</span></div>
+      <div class="qd-sidebar__body">
+        <nav class="qd-sidebar__nav" aria-label="Primary navigation">
+          <div class="qd-sidebar__group">WORKSPACE</div>
+          <button class="qd-nav-item" aria-current="page"><span class="qd-nav-item__icon">◫</span>Overview</button>
+          <button class="qd-nav-item"><span class="qd-nav-item__icon">⌘</span>Projects</button>
+          <button class="qd-nav-item"><span class="qd-nav-item__icon">▤</span>Activity</button>
+          <div class="qd-sidebar__group">MANAGE</div>
+          <button class="qd-nav-item"><span class="qd-nav-item__icon">◉</span>Connections</button>
+          <button class="qd-nav-item"><span class="qd-nav-item__icon">⚙</span>Settings</button>
+        </nav>
+      </div>
+      <div class="qd-sidebar__footer"><div class="qd-status qd-status--success"><i class="qd-status__dot"></i>All systems operational</div></div>
+    </aside>
+    <main class="qd-main">
+      <header class="qd-topbar">
+        <strong style="font-weight:600">Overview</strong>
+        <span class="qd-topbar__spacer"></span>
+        <span class="qd-chip qd-chip--outline">Preview build</span>
+        <button class="qd-icon-button" aria-label="Notifications">♧</button>
+        <button class="qd-button qd-button--quiet" id="themeToggle" type="button">Switch theme</button>
+      </header>
+      <div class="qd-page qd-page-enter">
+        <div class="preview-head">
+          <div><h1 class="qd-page__title">Good afternoon</h1><p class="qd-page__subtitle">A quiet, structured workspace for your daily work.</p></div>
+          <button class="qd-button qd-button--primary" type="button">＋ New project</button>
+        </div>
+        <div class="preview-stat-grid">
+          <section class="qd-card qd-card--compact"><div class="qd-metric"><span class="qd-metric__label">Active projects</span><strong class="qd-metric__value">12</strong><span class="qd-metric__detail">+2 this month</span></div></section>
+          <section class="qd-card qd-card--compact"><div class="qd-metric"><span class="qd-metric__label">Tasks completed</span><strong class="qd-metric__value">284</strong><span class="qd-metric__detail">Last 30 days</span></div></section>
+          <section class="qd-card qd-card--compact"><div class="qd-metric"><span class="qd-metric__label">System status</span><strong class="qd-metric__value" style="font-size:19px">Healthy</strong><span class="qd-status qd-status--success"><i class="qd-status__dot"></i>All services online</span></div></section>
+        </div>
+        <div class="preview-grid">
+          <section class="qd-section">
+            <div class="qd-section__heading">Recent activity <span class="qd-chip">4 updates</span></div>
+            <div class="qd-list">
+              <div class="qd-row"><div class="qd-row__icon">◈</div><div class="qd-row__body"><span class="qd-row__title">Data pipeline synchronized</span><span class="qd-row__description">Production workspace · 8 minutes ago</span></div><span class="qd-chip qd-chip--success">Complete</span></div>
+              <div class="qd-row"><div class="qd-row__icon">◫</div><div class="qd-row__body"><span class="qd-row__title">Quarterly report updated</span><span class="qd-row__description">Finance team · 26 minutes ago</span></div><span class="qd-chip">Edited</span></div>
+              <div class="qd-row"><div class="qd-row__icon">⌘</div><div class="qd-row__body"><span class="qd-row__title">New integration connected</span><span class="qd-row__description">External service · 1 hour ago</span></div><span class="qd-chip qd-chip--accent">New</span></div>
+              <div class="qd-row"><div class="qd-row__icon">◎</div><div class="qd-row__body"><span class="qd-row__title">Storage limit approaching</span><span class="qd-row__description">Workspace usage at 82%</span></div><span class="qd-chip qd-chip--warning">Attention</span></div>
+            </div>
+          </section>
+          <section class="qd-section">
+            <div class="qd-section__heading">Workspace health</div>
+            <div class="qd-card">
+              <div class="preview-topline"><span class="qd-status qd-status--success"><i class="qd-status__dot"></i>Stable</span><span class="qd-topbar__spacer"></span><span class="qd-text-muted">Updated just now</span></div>
+              <div style="margin-top:20px;display:flex;align-items:baseline;gap:8px"><strong class="qd-metric__value">82%</strong><span class="qd-metric__label">capacity used</span></div>
+              <div class="preview-bars"><i></i></div>
+              <div style="display:flex;justify-content:space-between;margin-top:8px;color:var(--qd-text-muted);font-size:11.5px"><span>8.2 GB used</span><span>10 GB total</span></div>
+              <hr class="qd-divider" style="margin:16px 0">
+              <div class="preview-topline"><span style="color:var(--qd-text-secondary)">Automatic backups</span><span class="qd-topbar__spacer"></span><button class="qd-switch" role="switch" aria-checked="true" aria-label="Automatic backups"><span class="qd-switch__thumb"></span></button></div>
+            </div>
+          </section>
+        </div>
+        <section class="qd-section">
+          <div class="preview-head"><div class="qd-section__heading">Team members</div><div class="qd-segmented" role="radiogroup" aria-label="Member filter"><button class="qd-segmented__option" role="radio" aria-checked="true">All</button><button class="qd-segmented__option" role="radio" aria-checked="false">Active</button><button class="qd-segmented__option" role="radio" aria-checked="false">Invited</button></div></div>
+          <div class="qd-table-wrap"><table class="qd-table"><thead><tr><th>MEMBER</th><th>ROLE</th><th>STATUS</th><th class="is-numeric">PROJECTS</th></tr></thead><tbody>
+            <tr><td><strong>Alex Morgan</strong><br><span class="qd-text-muted">alex@example.com</span></td><td>Administrator</td><td><span class="qd-status qd-status--success"><i class="qd-status__dot"></i>Active</span></td><td class="is-numeric">8</td></tr>
+            <tr><td><strong>Jamie Chen</strong><br><span class="qd-text-muted">jamie@example.com</span></td><td>Editor</td><td><span class="qd-status qd-status--success"><i class="qd-status__dot"></i>Active</span></td><td class="is-numeric">5</td></tr>
+            <tr><td><strong>Taylor Kim</strong><br><span class="qd-text-muted">taylor@example.com</span></td><td>Viewer</td><td><span class="qd-status"><i class="qd-status__dot"></i>Invited</span></td><td class="is-numeric">—</td></tr>
+          </tbody></table></div>
+        </section>
+        <div class="preview-grid">
+          <section class="qd-card"><div class="qd-section__heading">Controls</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px"><button class="qd-button qd-button--primary">Primary action</button><button class="qd-button">Secondary</button><button class="qd-button qd-button--quiet">Quiet action</button></div><div style="display:grid;gap:8px;margin-top:16px"><label class="qd-metric__label" for="sample-field">Project name</label><input id="sample-field" class="qd-field" value="Northstar workspace"></div></section>
+          <section class="qd-card"><div class="qd-section__heading">Status palette</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px"><span class="qd-chip qd-chip--success">Healthy</span><span class="qd-chip qd-chip--warning">Warning</span><span class="qd-chip qd-chip--danger">Error</span><span class="qd-chip qd-chip--accent">Selected</span></div><div class="preview-color-grid" style="margin-top:18px"><span style="background:var(--qd-chart-1)"></span><span style="background:var(--qd-chart-2)"></span><span style="background:var(--qd-chart-3)"></span><span style="background:var(--qd-chart-4)"></span><span style="background:var(--qd-chart-5)"></span><span style="background:var(--qd-chart-6)"></span></div></section>
+        </div>
+        <p style="text-align:center;color:var(--qd-text-faint);font-size:11px;margin:8px 0 16px">Quiet Desktop · Visual reference only · No external dependencies</p>
+      </div>
+    </main>
+  </div>
+  <script>
+    const root = document.documentElement;
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    });
+  </script>
+</body>
+</html>

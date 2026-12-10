@@ -1,0 +1,37 @@
+/* Interaction and motion defaults. Load after components.css. */
+.qd-interactive {
+  transition: color var(--qd-duration-normal) var(--qd-ease-standard),
+              background-color var(--qd-duration-normal) var(--qd-ease-standard),
+              border-color var(--qd-duration-normal) var(--qd-ease-standard),
+              box-shadow var(--qd-duration-normal) var(--qd-ease-standard),
+              transform var(--qd-duration-normal) var(--qd-ease-out);
+}
+.qd-interactive:active:not(:disabled) { transform: scale(.98); }
+
+.qd-page-enter { animation: qd-page-enter var(--qd-duration-page) var(--qd-ease-out) both; }
+@keyframes qd-page-enter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.qd-popover-enter { animation: qd-popover-fade 140ms ease-out, qd-popover-in 240ms var(--qd-ease-out); }
+@keyframes qd-popover-fade { from { opacity: 0; } }
+@keyframes qd-popover-in { from { transform: translateY(-6px) scale(.94); } }
+.qd-popover-exit { animation: qd-popover-out 150ms var(--qd-ease-out) forwards; pointer-events: none; }
+@keyframes qd-popover-out { to { opacity: 0; transform: translateY(-3px) scale(.96); } }
+
+.qd-selection-indicator { transition: transform var(--qd-duration-selection) var(--qd-ease-out), height var(--qd-duration-selection) var(--qd-ease-out); }
+.qd-expand { overflow: hidden; display: grid; grid-template-rows: 0fr; transition: grid-template-rows 260ms var(--qd-ease-out); }
+.qd-expand[aria-hidden="false"], .qd-expand.is-open { grid-template-rows: 1fr; }
+.qd-expand__inner { min-height: 0; overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .qd-page-enter, .qd-popover-enter, .qd-popover-exit { animation: none !important; }
+  .qd-interactive:active:not(:disabled) { transform: none; }
+  .qd-selection-indicator, .qd-expand { transition: none !important; }
+}

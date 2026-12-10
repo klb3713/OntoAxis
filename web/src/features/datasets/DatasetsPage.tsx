@@ -87,38 +87,38 @@ export function DatasetsPage() {
   return (
     <div className="page">
       <PageHeader
-        eyebrow={t("app.stage")}
         title={t("datasets.title")}
         description={t("datasets.description")}
         actions={
-          <button type="button" className="button button--primary" onClick={openCreate}>
+          <button type="button" className="qd-button qd-button--primary" onClick={openCreate}>
             <span aria-hidden="true">＋</span> {t("datasets.create")}
           </button>
         }
       />
 
       {notice ? (
-        <div className="inline-notice" role="status">
-          {notice}
-          <button type="button" className="inline-notice__close" aria-label={t("common.close")} onClick={() => setNotice(null)}>
+        <div className="oa-notice oa-notice--success" role="status">
+          <div className="oa-notice__body">{notice}</div>
+          <button type="button" className="qd-icon-button" aria-label={t("common.close")} onClick={() => setNotice(null)}>
             ×
           </button>
         </div>
       ) : null}
 
-      <section className="card">
-        <div className="toolbar">
-          <label className="search-field">
-            <span className="search-field__icon" aria-hidden="true">⌕</span>
+      <section className="qd-card">
+        <div className="oa-toolbar">
+          <label className="oa-search">
+            <span className="oa-search__icon" aria-hidden="true">⌕</span>
             <input
               type="search"
+              className="qd-field oa-search__input"
               value={search}
               placeholder={t("datasets.searchPlaceholder")}
               aria-label={t("common.search")}
               onChange={(event) => setSearch(event.target.value)}
             />
           </label>
-          <span className="toolbar__count">{t("common.total", { count: total })}</span>
+          <span className="oa-count">{t("common.total", { count: total })}</span>
         </div>
 
         {query.isLoading ? <LoadingBlock /> : null}
@@ -127,8 +127,8 @@ export function DatasetsPage() {
 
         {datasets.length > 0 ? (
           <>
-            <div className="table-wrap">
-              <table className="data-table">
+            <div className="qd-table-wrap">
+              <table className="qd-table oa-table">
                 <thead>
                   <tr>
                     <th>{t("common.displayName")}</th>
@@ -143,20 +143,26 @@ export function DatasetsPage() {
                   {datasets.map((dataset) => (
                     <tr key={dataset.id}>
                       <td>
-                        <div className="entity-title">
-                          <span className="entity-title__mark entity-title__mark--dataset" aria-hidden="true">▤</span>
-                          <div>
+                        <div className="oa-entity">
+                          <span className="oa-entity__mark oa-entity__mark--dataset" aria-hidden="true">▤</span>
+                          <div className="oa-entity__body">
                             <strong>{dataset.displayName}</strong>
-                            <code>{dataset.name}</code>
+                            <code className="oa-entity__id">{dataset.name}</code>
                           </div>
                         </div>
                       </td>
-                      <td><span className={`badge ${dataset.format === "ICEBERG" ? "badge--blue" : "badge--violet"}`}>{dataset.format}</span></td>
-                      <td><code className="truncate">{dataset.storageLocation}</code></td>
-                      <td>{dataset.ownerId}</td>
-                      <td className="cell-muted">{formatDateTime(dataset.updatedAt)}</td>
                       <td>
-                        <button type="button" className="button button--ghost button--sm" onClick={() => setPreviewId(dataset.id)}>
+                        <span className={`qd-chip ${dataset.format === "ICEBERG" ? "qd-chip--accent" : "qd-chip--outline"}`}>
+                          {dataset.format}
+                        </span>
+                      </td>
+                      <td>
+                        <code className="oa-truncate" title={dataset.storageLocation}>{dataset.storageLocation}</code>
+                      </td>
+                      <td>{dataset.ownerId}</td>
+                      <td className="oa-muted">{formatDateTime(dataset.updatedAt)}</td>
+                      <td>
+                        <button type="button" className="qd-button qd-button--text" onClick={() => setPreviewId(dataset.id)}>
                           {t("datasets.preview")}
                         </button>
                       </td>
@@ -176,38 +182,45 @@ export function DatasetsPage() {
         onClose={() => setCreateOpen(false)}
         footer={
           <>
-            <button type="button" className="button button--ghost" onClick={() => setCreateOpen(false)}>
+            <button type="button" className="qd-button qd-button--quiet" onClick={() => setCreateOpen(false)}>
               {t("common.cancel")}
             </button>
-            <button type="submit" form="create-dataset-form" className="button button--primary" disabled={createMutation.mutation.isPending}>
+            <button type="submit" form="create-dataset-form" className="qd-button qd-button--primary" disabled={createMutation.mutation.isPending}>
               {createMutation.mutation.isPending ? t("common.loading") : t("common.create")}
             </button>
           </>
         }
       >
-        <form id="create-dataset-form" className="form" onSubmit={handleCreate}>
-          {formError ? <div className="form-error" role="alert">{formError}</div> : null}
-          <label className="field">
+        <form id="create-dataset-form" className="oa-form" onSubmit={handleCreate}>
+          {formError ? (
+            <div className="oa-notice oa-notice--danger" role="alert">
+              <div className="oa-notice__body">{formError}</div>
+            </div>
+          ) : null}
+          <label className="oa-label">
             <span>{t("datasets.name")}</span>
             <input
               required
+              className="qd-field"
               value={form.name}
               placeholder={t("datasets.namePlaceholder")}
               onChange={(event) => setForm({ ...form, name: event.target.value })}
             />
           </label>
-          <label className="field">
+          <label className="oa-label">
             <span>{t("datasets.displayName")}</span>
             <input
               required
+              className="qd-field"
               value={form.displayName}
               placeholder={t("datasets.displayNamePlaceholder")}
               onChange={(event) => setForm({ ...form, displayName: event.target.value })}
             />
           </label>
-          <label className="field">
+          <label className="oa-label">
             <span>{t("datasets.format")}</span>
             <select
+              className="qd-field"
               value={form.format}
               onChange={(event) => setForm({ ...form, format: event.target.value as DatasetInput["format"] })}
             >
@@ -215,18 +228,20 @@ export function DatasetsPage() {
               <option value="PARQUET">{t("datasets.formatParquet")}</option>
             </select>
           </label>
-          <label className="field">
+          <label className="oa-label">
             <span>{t("datasets.storage")}</span>
             <input
+              className="qd-field"
               value={form.storageLocation}
               placeholder={t("datasets.storagePlaceholder")}
               onChange={(event) => setForm({ ...form, storageLocation: event.target.value })}
             />
           </label>
-          <label className="field">
+          <label className="oa-label">
             <span>{t("common.description")}</span>
             <textarea
               rows={3}
+              className="qd-field"
               value={form.description}
               placeholder={t("datasets.descriptionPlaceholder")}
               onChange={(event) => setForm({ ...form, description: event.target.value })}
@@ -241,7 +256,7 @@ export function DatasetsPage() {
         title={t("datasets.previewTitle")}
         onClose={() => setPreviewId(null)}
         footer={
-          <button type="button" className="button button--ghost" onClick={() => setPreviewId(null)}>
+          <button type="button" className="qd-button qd-button--quiet" onClick={() => setPreviewId(null)}>
             {t("datasets.selectPreview")}
           </button>
         }
@@ -252,18 +267,18 @@ export function DatasetsPage() {
         ) : null}
         {preview ? (
           <>
-            <div className="preview-meta">
-              <span className="badge badge--blue">{t("datasets.rows", { count: preview.rowCount })}</span>
-              <span className="badge badge--neutral">{t("datasets.columns", { count: preview.columns.length })}</span>
+            <div className="oa-inline-field">
+              <span className="qd-chip qd-chip--accent">{t("datasets.rows", { count: preview.rowCount })}</span>
+              <span className="qd-chip qd-chip--outline">{t("datasets.columns", { count: preview.columns.length })}</span>
             </div>
-            <div className="table-wrap table-wrap--scroll">
-              <table className="data-table data-table--compact">
+            <div className="qd-table-wrap oa-table-wrap--scroll">
+              <table className="qd-table oa-table">
                 <thead>
                   <tr>
                     {preview.columns.map((column) => (
                       <th key={column.name}>
                         {column.name}
-                        <small>{column.type}</small>
+                        <small className="oa-th-note">{column.type}</small>
                       </th>
                     ))}
                   </tr>

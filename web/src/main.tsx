@@ -2,8 +2,12 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import { createAppRuntime } from "./app/runtime";
-import "./styles/tokens.css";
+import { initTheme } from "./theme/theme";
+import "./styles/quiet/tokens.css";
 import "./styles.css";
+import "./styles/quiet/components.css";
+import "./styles/quiet/interactions.css";
+import "./styles/quiet/ontoaxis.css";
 
 const container = document.getElementById("root");
 
@@ -12,6 +16,7 @@ if (!container) {
 }
 
 try {
+  initTheme();
   const runtime = createAppRuntime();
   createRoot(container).render(
     <StrictMode>
